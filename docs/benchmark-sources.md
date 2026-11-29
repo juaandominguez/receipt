@@ -14,6 +14,14 @@ The repository describes 609 code-change tasks for following agent instruction f
 
 The reviewed GitHub repository listing did not show a top-level license file or license declaration. Do not copy its task fixtures into Receipt's benchmark unless its maintainers and the licenses of the underlying source repositories provide a clear basis for that use. This is not a conclusion about the legal status of its data; it is a reason not to select it on the evidence currently available.
 
+## Provisional source: `vercel/next.js`
+
+The Next.js repository is public, reports an MIT license, and has a root `AGENTS.md`; the project has about 144,000 GitHub stars. The license and instruction file are linked here: [MIT license](https://github.com/vercel/next.js/blob/canary/license.md), [AGENTS.md](https://github.com/vercel/next.js/blob/canary/AGENTS.md). The history sample was pinned to default-branch revision `b85ec51918eba813a7a61339de7c8d2888be1187` on 2026-11-29 and retained only under `/tmp`.
+
+The first two bounded history pages yielded 20 merged PRs: 18 with unknown attribution, one probable `claude`, one probable `claude-code`, and none confirmed. This is too little high-confidence agent evidence for a representative Receipt benchmark. The candidate-rule scan failed closed at a configured GitHub response-size limit before producing an export, and further unauthenticated history paging stopped at HTTP 403. No source patches or labels were added to the repository. Revisit this source only with a higher-quota authorized research workflow and after checking each selected path's applicable license and policy.
+
+This demonstrates that a popular licensed repository can provide a possible source, not that its history is an authorized, representative, or already labeled Receipt dataset. The independent reviewers still need to label Receipt's outcomes themselves.
+
 ## Candidate research: context-file compliance studies
 
 The November 2026 study [Do They Do as They Are Told?](https://arxiv.org/abs/2611.13709) describes a corpus linking agent-authored commits to context-file snapshots and operationalized instruction proxies. It is relevant for discovering candidate repositories and instructions, but it does not supply Receipt's double-reviewed check outcomes. Any reuse would still require locating the replication assets, checking their terms and each underlying repository's license, reconstructing exact revisions, and having two humans label each Receipt case.
