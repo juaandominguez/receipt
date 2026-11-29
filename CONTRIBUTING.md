@@ -1,0 +1,32 @@
+# Contributing to Receipt
+
+Receipt is being developed as a private prototype while its validation and launch gates are unresolved. Do not publish packages, promise support, contact prospective customers on behalf of the project, or enable external distribution without authorization from the project owner.
+
+## Development setup
+
+- Node.js 22.13 or newer
+- pnpm 11.25.0 (the workspace pins this version)
+- Git
+
+```sh
+pnpm install
+pnpm check
+```
+
+`pnpm check` runs formatting checks, ESLint, Action metadata and shell validation, offline Action and synthetic benchmark smoke runs, builds, TypeScript checks, and the Vitest suite. The Git integration tests create isolated temporary repositories and do not access remote repositories.
+
+CI runs the full check on Node.js 22 and 24 on Linux and macOS. A local run verifies the current host; only hosted CI results verify the other matrix environments.
+
+CI and release workflows also run `pnpm security:audit` against production dependencies. This separate step uses the package registry advisory service and is not included in `pnpm check`, which remains usable without network access.
+
+## Change expectations
+
+- Add or update regression tests for behavior changes.
+- Preserve deterministic output and the four result states.
+- Treat repository files and configuration as untrusted input.
+- Keep code local by default; do not add telemetry or network access without a reviewed product decision.
+- Explain the user-visible behavior and security implications in the pull request.
+
+## License and public contribution status
+
+The project license has not been selected. Public contributions and redistribution are not enabled until the owner completes license and launch review.

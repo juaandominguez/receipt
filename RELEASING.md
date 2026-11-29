@@ -1,0 +1,21 @@
+# Release Operations
+
+Receipt has no public release authorization yet. This checklist describes the required operational path after validation and the employment/IP, license, and name gates are cleared.
+
+## Before a release
+
+1. Review the release scope and acceptance criteria in `TASKS.md`.
+2. Run `pnpm install --frozen-lockfile`, `pnpm security:audit`, and `pnpm check` on Node.js 22 and 24.
+3. Review the changelog, generated schema artifacts, dependency updates, dependency-review results, and benchmark results. Dependency changes must pass the pull request vulnerability review at the configured high severity threshold.
+4. Confirm no secrets, customer data, private repository paths, or unsupported claims enter the release.
+5. Create and locally verify a signed, annotated `vMAJOR.MINOR.PATCH` Git tag whose version matches `package.json`.
+6. After that tag is pushed, the release workflow repeats the quality gate on Node.js 22 and 24, creates a source archive and CycloneDX SBOM, verifies SHA-256 checksums, and generates a GitHub artifact attestation.
+7. Review the seven-day Actions artifact, verify its checksum and provenance, and publish only after the owner confirms the applicable launch gate remains clear.
+
+The release workflow does not create a GitHub Release or publish a package. Before use, configure repository variables `RECEIPT_RELEASE_PUBLIC_KEY` and `RECEIPT_RELEASE_SIGNING_FINGERPRINT` for the GPG release-signing key, and protect the `v*` tag pattern so only the release owner can create or update release tags. The workflow verifies the tag signature against that exact public-key fingerprint before installing dependencies in the attestation-enabled job. It also requires an attestation-capable public repository (or an eligible GitHub Enterprise Cloud plan for a private repository). Until the repository and launch gates are cleared, do not push a release tag.
+
+Consumers can verify downloaded assets with `sha256sum -c receipt-vVERSION.SHA256SUMS` and verify the source archive with `gh attestation verify receipt-vVERSION.tar.gz -R OWNER/REPOSITORY`. The workflow is tag-triggered and has not been exercised on a hosted runner in this private workspace.
+
+## Incident response before hosted service
+
+The current CLI has no service, account, or telemetry. Before accepting customer data, define an on-call owner, severity levels, customer notification path, incident log, data-retention controls, backups, recovery objectives, and a tested response exercise. Do not claim availability or response commitments before those controls exist.
