@@ -30,6 +30,18 @@ Use stable pseudonymous IDs rather than reviewer names. When labels disagree, se
 
 Have two reviewers independently label whether the changed code violates the referenced approved rule, then adjudicate disagreements and include the review metadata above. Keep ambiguous cases labeled as such; do not silently drop them. Collect the labeled change set only from repositories and code that the project owner is authorized to process. Record the authorization basis without storing confidential interview notes or unnecessary repository identifiers.
 
+The review helper creates a blinded packet for each reviewer, binds it to the exact candidate dataset hash, and merges only completed labels. It strips any pre-existing labels from the packets. If the reviewers disagree, create a third-review packet and adjudicate it before merging:
+
+```sh
+pnpm benchmark:review packet --dataset /secure/path/candidates.json --reviewer reviewer-a --output /secure/reviews/a.json
+pnpm benchmark:review packet --dataset /secure/path/candidates.json --reviewer reviewer-b --output /secure/reviews/b.json
+pnpm benchmark:review adjudication --dataset /secure/path/candidates.json --review-a /secure/reviews/a.json --review-b /secure/reviews/b.json --adjudicator reviewer-c --output /secure/reviews/adjudication.json
+# Fill each label in the adjudication packet, then:
+pnpm benchmark:review merge --dataset /secure/path/candidates.json --review-a /secure/reviews/a.json --review-b /secure/reviews/b.json --adjudication /secure/reviews/adjudication.json --output /secure/path/labeled.json
+```
+
+When both reviewers agree on every case, omit the adjudication step and `--adjudication` option. Use separate reviewer IDs, do not share one reviewer's packet with the other before submission, and keep candidate/review files in access-controlled storage. The helper refuses to overwrite output files and writes them with owner-only permissions. Review packets contain the rule, repository fixtures, and change evidence needed for labeling; do not send them to reviewers who are not authorized to see that source.
+
 ## Metrics and interpretation
 
 The report includes a canonical SHA-256 of the dataset, per-case states, true/false positives and negatives, false-positive/negative rates, precision, recall, abstentions, and per-rule evaluator runtime (mean, p50, p95). Setup time is a separately measured dataset value; it is not inferred by the runner. Runtime excludes checkout, dependency installation, Git collection, and Action startup.

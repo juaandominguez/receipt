@@ -42,6 +42,12 @@ describe('labeled benchmark runner', () => {
       };
     }
     expect(() => validateDataset(dataset)).not.toThrow();
+    dataset.provenance.attributionUrl =
+      'https://github.com/nodejs/undici/blob/' + 'a'.repeat(40) + '/AGENTS.md';
+    expect(() => validateDataset(dataset)).not.toThrow();
+    dataset.provenance.attributionUrl = 'https://github.com/another-owner/repo';
+    expect(() => validateDataset(dataset)).toThrow('repository attribution URL');
+    dataset.provenance.attributionUrl = 'https://github.com/nodejs/undici';
     const file = path.join(directory, 'public.json');
     await writeFile(file, JSON.stringify(dataset));
     const report = await runBenchmark(file);

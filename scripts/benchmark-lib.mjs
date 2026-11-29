@@ -146,7 +146,7 @@ export async function runBenchmark(datasetPath) {
   };
 }
 
-export function validateDataset(dataset) {
+export function validateDataset(dataset, { requireReviews = true } = {}) {
   if (
     !dataset ||
     dataset.schemaVersion !== 1 ||
@@ -177,7 +177,6 @@ export function validateDataset(dataset) {
       !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(dataset.provenance.revision) ||
       typeof dataset.provenance.licenseSpdx !== 'string' ||
       !/^[A-Za-z0-9.+-]{1,64}$/.test(dataset.provenance.licenseSpdx) ||
-      !isPublicRepoUrl(dataset.provenance.attributionUrl) ||
       !isAttributionUrl(dataset.provenance.repositoryUrl, dataset.provenance.attributionUrl))
   )
     throw new Error(
@@ -197,9 +196,10 @@ export function validateDataset(dataset) {
       throw new Error('Every benchmark case needs a safe unique id.');
     if (seen.has(sample.id)) throw new Error('Duplicate benchmark case id: ' + sample.id);
     seen.add(sample.id);
-    if (!VALID_LABELS.has(sample.label))
+    if (requireReviews && !VALID_LABELS.has(sample.label))
       throw new Error('Invalid benchmark label for ' + sample.id);
-    if (dataset.provenance.kind !== 'synthetic-smoke') validateReviewLabels(sample);
+    if (requireReviews && dataset.provenance.kind !== 'synthetic-smoke')
+      validateReviewLabels(sample);
     const rule = ruleSchema.parse(sample.rule);
     if (
       !sample.repositoryFiles ||
@@ -315,13 +315,23 @@ function isPublicRepoUrl(value) {
 }
 
 function isAttributionUrl(repositoryUrl, attributionUrl) {
-  const repository = new URL(repositoryUrl);
-  const attribution = new URL(attributionUrl);
-  return (
-    attribution.origin === repository.origin &&
-    (attribution.pathname === repository.pathname ||
-      attribution.pathname.startsWith(repository.pathname + '/'))
-  );
+  if (typeof attributionUrl !== 'string' || attributionUrl.length > 1000) return false;
+  try {
+    const repository = new URL(repositoryUrl);
+    const attribution = new URL(attributionUrl);
+    return (
+      attribution.protocol === 'https:' &&
+      attribution.origin === repository.origin &&
+      !attribution.username &&
+      !attribution.password &&
+      !attribution.search &&
+      !attribution.hash &&
+      (attribution.pathname === repository.pathname ||
+        attribution.pathname.startsWith(repository.pathname + '/'))
+    );
+  } catch {
+    return false;
+  }
 }
 
 async function materialize(root, files) {
