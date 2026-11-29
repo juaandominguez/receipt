@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Share only information you are authorized to disclose. Do not paste proprietary source code, credentials, personal data, or customer information. For security vulnerabilities, follow the private disclosure channel configured for the repository; do not file a public issue.
+        Share only information you are authorized to disclose. Do not paste proprietary source code, credentials, personal data, or customer information. For security vulnerabilities, follow the current instructions in SECURITY.md; do not disclose details in a public issue.
   - type: input
     id: receipt-version
     attributes:
