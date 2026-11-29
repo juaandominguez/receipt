@@ -1,6 +1,6 @@
 # Receipt Roadmap
 
-Receipt will earn launch scope through evidence. A working prototype is not evidence of product-market fit or clearance to publish. Keep local verification useful without an account, use explicit human-approved rules, and represent uncertainty honestly.
+Receipt will earn launch scope through evidence. A working prototype is not evidence of product-market fit or clearance to publish. Keep local verification useful without an account, use explicit human-approved rules, and represent uncertainty honestly. See the [growth plan](docs/growth-plan.md) for validation thresholds, launch sequencing, metric definitions, and kill/pivot criteria.
 
 ## Stage A — Private validation
 

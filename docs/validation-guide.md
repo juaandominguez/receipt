@@ -62,6 +62,12 @@ Score each interview on observed evidence, not enthusiasm:
 
 The source plan's initial validation thresholds are at least 8 of 15 interviewees recognizing a recent problem, at least 5 willing to test, at least 3 identifying a credible budget path, and a prototype with useful checks and an acceptable false-positive rate. These are decision thresholds, not market facts. Record how many interviews were completed and the evidence behind each score; do not infer demand from incomplete samples.
 
+## Landing page and prototype test
+
+The landing page is currently a private prototype overview. Test it with external visitors only after confirming the applicable employment, outside-activity, and launch requirements permit that activity. Explain the problem, local-first behavior, human-approved rules, and prototype limitations. Show a reproducible receipt and label illustrative interface elements clearly.
+
+Measure qualified interest and requests for a permitted pilot, not page views alone. Do not take payment or promise delivery before the commercial and employment position is resolved. The source plan's initial activation hypothesis is that 40% of measured installs produce a first receipt within 24 hours; measure it only where permitted, and do not add telemetry by default.
+
 ## Decision record
 
 After the personal workflow checks and permitted interviews, record:
