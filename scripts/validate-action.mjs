@@ -5,9 +5,12 @@ import path from 'node:path';
 import process from 'node:process';
 import { URL } from 'node:url';
 import { parse } from 'yaml';
+import { validatePinAnnotations } from './action-validation.mjs';
 
 const console = new Console(process.stdout, process.stderr);
-const action = parse(await readFile(new URL('../action.yml', import.meta.url), 'utf8'));
+const actionSource = await readFile(new URL('../action.yml', import.meta.url), 'utf8');
+validatePinAnnotations(actionSource, 'action.yml');
+const action = parse(actionSource);
 if (action.runs?.using !== 'composite' || !Array.isArray(action.runs.steps))
   throw new Error('action.yml must define a composite action with steps.');
 if (!action.inputs?.gate || action.inputs.gate.default !== 'config')
@@ -47,7 +50,9 @@ function validateWorkflowUses(value, file) {
 const workflowDirectory = new URL('../.github/workflows/', import.meta.url);
 for (const file of await readdir(workflowDirectory)) {
   if (!/\.ya?ml$/i.test(file)) continue;
-  const workflow = parse(await readFile(new URL(file, workflowDirectory), 'utf8'));
+  const source = await readFile(new URL(file, workflowDirectory), 'utf8');
+  validatePinAnnotations(source, path.join('.github', 'workflows', file));
+  const workflow = parse(source);
   if (!workflow || typeof workflow !== 'object' || !workflow.jobs)
     throw new Error(`GitHub workflow is malformed: ${file}`);
   validateWorkflowUses(workflow, path.join('.github', 'workflows', file));
