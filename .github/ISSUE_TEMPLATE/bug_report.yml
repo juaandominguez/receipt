@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible problem with Receipt.
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only information you are authorized to disclose. Do not paste proprietary source code, credentials, personal data, or customer information. For security vulnerabilities, follow the private disclosure channel configured for the repository; do not file a public issue.
+  - type: input
+    id: receipt-version
+    attributes:
+      label: Receipt version or commit
+      description: Include the release version or full commit SHA.
+      placeholder: 0.2.0 or 0123456789abcdef...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include operating system, Node.js version, and how Receipt was installed.
+      placeholder: Ubuntu 24.04, Node.js 22.13, GitHub Action
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or workflow configuration
+      description: Remove secrets, repository names, and private paths before sharing.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: List the smallest set of steps or a sanitized fixture that reproduces the issue.
+      placeholder: |
+        1. Initialize a temporary repository...
+        2. Add a reviewed rule...
+        3. Run the check...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Remove tokens, secrets, proprietary code, and private paths from logs.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed information I am not authorized to disclose.
+          required: true
+        - label: This report does not disclose a security vulnerability.
+          required: true

@@ -1,0 +1,154 @@
+name: Receipt
+description: Check a GitHub workspace with its human-approved Receipt rules
+inputs:
+  base-sha:
+    description: Full base commit SHA for push or manual events; pull requests use their event base by default
+    required: false
+    default: ''
+  gate:
+    description: Use receipt.yaml's gate, or override it with warn or fail
+    required: false
+    default: config
+  comment:
+    description: Update one summary comment on same-repository pull requests
+    required: false
+    default: 'false'
+  upload-artifacts:
+    description: Store the source-evidence receipts as a short-lived workflow artifact
+    required: false
+    default: 'false'
+outputs:
+  result:
+    description: pass, warning, or fail
+    value: ${{ steps.check.outputs.result }}
+  receipt-json:
+    description: Absolute path to the JSON receipt
+    value: ${{ steps.check.outputs.receipt-json }}
+  receipt-sarif:
+    description: Absolute path to the SARIF receipt
+    value: ${{ steps.check.outputs.receipt-sarif }}
+  comment-url:
+    description: URL of the updated pull request comment, when enabled
+    value: ${{ steps.check.outputs.comment-url }}
+runs:
+  using: composite
+  steps:
+    - name: Set up pnpm and Node.js
+      uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      with:
+        version: 11.25.0
+        runtime: node@24
+        install: false
+
+    - name: Build Receipt from the pinned Action source
+      shell: bash
+      run: |
+        set -euo pipefail
+        pnpm --dir "$GITHUB_ACTION_PATH" install --frozen-lockfile
+        pnpm --dir "$GITHUB_ACTION_PATH" build
+
+    - name: Check workspace and write receipts
+      id: check
+      shell: bash
+      env:
+        RECEIPT_BASE_SHA: ${{ inputs.base-sha }}
+        RECEIPT_GATE: ${{ inputs.gate }}
+        RECEIPT_COMMENT: ${{ inputs.comment }}
+        RECEIPT_UPLOAD_ARTIFACTS: ${{ inputs.upload-artifacts }}
+        RECEIPT_TOKEN: ${{ inputs.comment == 'true' && github.token || '' }}
+      run: |
+        set -euo pipefail
+        if [[ "$RECEIPT_GATE" != "config" && "$RECEIPT_GATE" != "warn" && "$RECEIPT_GATE" != "fail" ]]; then
+          echo "gate must be config, warn, or fail" >&2
+          exit 2
+        fi
+        if [[ "$RECEIPT_COMMENT" != "true" && "$RECEIPT_COMMENT" != "false" ]]; then
+          echo "comment must be true or false" >&2
+          exit 2
+        fi
+        if [[ "$RECEIPT_UPLOAD_ARTIFACTS" != "true" && "$RECEIPT_UPLOAD_ARTIFACTS" != "false" ]]; then
+          echo "upload-artifacts must be true or false" >&2
+          exit 2
+        fi
+        receipt_token="$RECEIPT_TOKEN"
+        unset RECEIPT_TOKEN
+
+        base_sha="$RECEIPT_BASE_SHA"
+        if [[ -z "$base_sha" && -n "${GITHUB_EVENT_PATH:-}" && -f "$GITHUB_EVENT_PATH" ]]; then
+          base_sha="$(node -e 'const event = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(event.pull_request?.base?.sha ?? "")' "$GITHUB_EVENT_PATH")"
+        fi
+        if [[ -z "$base_sha" ]]; then
+          echo "Receipt needs a pull_request event or a full base-sha input." >&2
+          exit 2
+        fi
+        if [[ -n "$base_sha" ]]; then
+          if [[ ! "$base_sha" =~ ^[a-fA-F0-9]{40,64}$ ]]; then
+            echo "Pull request base is not a full Git commit SHA" >&2
+            exit 2
+          fi
+          git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 origin "$base_sha"
+        fi
+
+        report_dir="$(mktemp -d "$RUNNER_TEMP/receipt.XXXXXXXX")"
+        json_path="$report_dir/receipt.json"
+        sarif_path="$report_dir/receipt.sarif"
+        message_path="$report_dir/commit-messages.txt"
+        git -C "$GITHUB_WORKSPACE" log --format=%B -n 100 "$base_sha..HEAD" -- > "$message_path"
+        args=(check --root "$GITHUB_WORKSPACE" --json "$json_path" --sarif "$sarif_path")
+        [[ ! -f "$GITHUB_EVENT_PATH" ]] || args+=(--github-event "$GITHUB_EVENT_PATH")
+        [[ -z "$base_sha" ]] || args+=(--base "$base_sha")
+        args+=(--commit-messages "$message_path")
+        [[ "$RECEIPT_GATE" == "config" ]] || args+=(--gate "$RECEIPT_GATE")
+
+        set +e
+        node "$GITHUB_ACTION_PATH/packages/cli/dist/cli.js" "${args[@]}"
+        receipt_exit=$?
+        set -e
+
+        RECEIPT_TOKEN="$receipt_token" node - "$GITHUB_OUTPUT" "$json_path" "$sarif_path" "$RECEIPT_GATE" "$receipt_exit" "$RECEIPT_COMMENT" <<'NODE'
+        import fs from 'node:fs';
+        import path from 'node:path';
+        import { pathToFileURL } from 'node:url';
+        const [output, jsonPath, sarifPath, requestedGate, exitCode, commentRequested] = process.argv.slice(2);
+        let result = 'error';
+        let effectiveGate = requestedGate;
+        let commentUrl = '';
+        if (fs.existsSync(jsonPath)) {
+          const receipt = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+          effectiveGate = receipt.gate;
+          const unresolved = receipt.findings.some((finding) =>
+            finding.severity === 'error' && ['fail', 'cannot-verify'].includes(finding.state));
+          const hasFindings = receipt.findings.some((finding) => ['fail', 'cannot-verify'].includes(finding.state));
+          result = unresolved && receipt.gate === 'fail' ? 'fail' : hasFindings ? 'warning' : 'pass';
+          if (commentRequested === 'true') {
+            const commentModule = pathToFileURL(
+              path.join(process.env.GITHUB_ACTION_PATH, 'scripts/update-comment.mjs'),
+            );
+            const { updatePullRequestComment } = await import(commentModule.href);
+            const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+            commentUrl = await updatePullRequestComment({
+              event,
+              repositoryName: process.env.GITHUB_REPOSITORY,
+              apiUrl: process.env.GITHUB_API_URL,
+              token: process.env.RECEIPT_TOKEN,
+              result,
+              counts: receipt.counts,
+            });
+          }
+        }
+        fs.appendFileSync(output, `result=${result}\nreceipt-json=${jsonPath}\nreceipt-sarif=${sarifPath}\ngate=${effectiveGate}\n`);
+        fs.appendFileSync(output, 'comment-url=' + commentUrl.replace(/[\r\n]/gu, '') + '\n');
+        if (Number(exitCode) >= 2 || result === 'error') process.exitCode = 2;
+        else if (Number(exitCode) === 1) process.exitCode = 1;
+        NODE
+
+    - name: Upload Receipt reports
+      if: ${{ always() && inputs.upload-artifacts == 'true' && steps.check.outputs.receipt-json != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: receipt-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ steps.check.outputs.receipt-json }}
+          ${{ steps.check.outputs.receipt-sarif }}
+        if-no-files-found: error
+        retention-days: 7

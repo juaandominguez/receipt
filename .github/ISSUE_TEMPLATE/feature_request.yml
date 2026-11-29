@@ -1,0 +1,44 @@
+name: Feature request
+description: Describe a user problem and a proposed improvement.
+title: 'Feature: '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only information you are authorized to disclose. Do not include proprietary source code, credentials, personal data, or customer information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe a recent task or failure and who experiences it.
+    validations:
+      required: true
+  - type: textarea
+    id: current-workaround
+    attributes:
+      label: Current workaround
+      description: What do you do today, and what does it cost in time or risk?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Explain how Receipt could help. Keep the requested behavior separate from implementation details where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include existing tools or workflows that address this need.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed information I am not authorized to disclose.
+          required: true
