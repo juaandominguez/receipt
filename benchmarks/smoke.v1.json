@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "receipt-synthetic-smoke-v1",
+  "provenance": {
+    "kind": "synthetic-smoke",
+    "authorization": null
+  },
+  "setupSeconds": null,
+  "cases": [
+    {
+      "id": "regex-todo-violation",
+      "label": "violation",
+      "rule": {
+        "id": "no-todo",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "diff-regex",
+          "pattern": "TODO",
+          "paths": ["src/**"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/a.ts"],
+        "additions": [
+          {
+            "file": "src/a.ts",
+            "line": 1,
+            "text": "// TODO remove"
+          }
+        ],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "regex-clean-code",
+      "label": "compliant",
+      "rule": {
+        "id": "no-todo",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "diff-regex",
+          "pattern": "TODO",
+          "paths": ["src/**"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/a.ts"],
+        "additions": [
+          {
+            "file": "src/a.ts",
+            "line": 1,
+            "text": "export const ready = true"
+          }
+        ],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "required-file-missing",
+      "label": "violation",
+      "rule": {
+        "id": "readme-required",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "required-path",
+          "path": "README.md"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": [],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "required-file-present",
+      "label": "compliant",
+      "rule": {
+        "id": "readme-required",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "required-path",
+          "path": "README.md"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n",
+        "README.md": "# Guide\n"
+      },
+      "changes": {
+        "files": [],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "test-missing",
+      "label": "violation",
+      "rule": {
+        "id": "source-tested",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "source-requires-test",
+          "source": "src/**/*.ts",
+          "tests": "tests/**/*.test.ts"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/core.ts"],
+        "additions": [
+          {
+            "file": "src/core.ts",
+            "line": 1,
+            "text": "export const core = 1"
+          }
+        ],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "test-changed",
+      "label": "compliant",
+      "rule": {
+        "id": "source-tested",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "source-requires-test",
+          "source": "src/**/*.ts",
+          "tests": "tests/**/*.test.ts"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/core.ts", "tests/core.test.ts"],
+        "additions": [
+          {
+            "file": "src/core.ts",
+            "line": 1,
+            "text": "export const core = 1"
+          }
+        ],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "required-glob-missing",
+      "label": "violation",
+      "rule": {
+        "id": "source-path",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "glob",
+          "pattern": "src/**",
+          "mode": "require"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["docs/guide.md"],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "required-glob-present",
+      "label": "compliant",
+      "rule": {
+        "id": "source-path",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "glob",
+          "pattern": "src/**",
+          "mode": "require"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/core.ts"],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "forbidden-file-present",
+      "label": "violation",
+      "rule": {
+        "id": "no-secret-file",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "forbidden-path",
+          "path": "secrets.env"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n",
+        "secrets.env": "TOKEN=not-a-real-secret\n"
+      },
+      "changes": {
+        "files": [],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "forbidden-file-absent",
+      "label": "compliant",
+      "rule": {
+        "id": "no-secret-file",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "forbidden-path",
+          "path": "secrets.env"
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": [],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "dependency-not-allowed",
+      "label": "violation",
+      "rule": {
+        "id": "deps-allow",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "dependency-allowlist",
+          "manifest": "package.json",
+          "allowed": ["zod"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n",
+        "package.json": "{\"dependencies\":{\"express\":\"^1.0.0\"}}"
+      },
+      "changes": {
+        "files": ["package.json"],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "binary-abstention",
+      "label": "ambiguous",
+      "rule": {
+        "id": "no-binary-todo",
+        "source": {
+          "file": "AGENTS.md",
+          "line": 1
+        },
+        "text": "Follow the approved repository rule.",
+        "check": {
+          "type": "diff-regex",
+          "pattern": "TODO",
+          "paths": ["src/**"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Always follow approved rules.\n"
+      },
+      "changes": {
+        "files": ["src/image.bin"],
+        "additions": [],
+        "unreadable": ["src/image.bin"],
+        "deleted": []
+      }
+    }
+  ]
+}
