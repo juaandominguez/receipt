@@ -22,6 +22,14 @@ The first two bounded history pages yielded 20 merged PRs: 18 with unknown attri
 
 This demonstrates that a popular licensed repository can provide a possible source, not that its history is an authorized, representative, or already labeled Receipt dataset. The independent reviewers still need to label Receipt's outcomes themselves.
 
+### Expanded local history sample
+
+A bounded, blob-filtered Git checkout pinned to `b85ec51918eba813a7a61339de7c8d2888be1187` exposed 10,000 commits without relying on the rate-limited pull-request API. Among those commits, 300 had an explicit agent co-author trailer; 142 changed test paths, and 138 had the applicable `check()` instruction in the root `AGENTS.md` at the change's base revision.
+
+Two hundred unique test-changing pull requests with that instruction present at their base are staged as private review candidates. Of these, 120 include an explicit agent co-author trailer and 80 have unknown attribution. A preliminary Receipt regex pass found two added `check()` lines in the selected cases; these are candidate findings, not reviewed labels or an accuracy result. Each candidate includes its source instruction, full pull-request diff, and the pinned MIT license notice. Separate review packets omit the pull request, commit, and attribution metadata and are stored with owner-only permissions under the ignored local path `.receipt/benchmark/nextjs-2026-11-29/`. No source patches, candidate dataset, or review packets are committed.
+
+The set is ready for independent review, but it does not clear the accuracy gate. Two reviewers must label every candidate without sharing packets, and any disagreements need a distinct adjudicator. The 80 unknown-attribution cases remain visibly unknown in the private candidate data; attribution is not inferred from code style.
+
 ## Candidate research: context-file compliance studies
 
 The November 2026 study [Do They Do as They Are Told?](https://arxiv.org/abs/2611.13709) describes a corpus linking agent-authored commits to context-file snapshots and operationalized instruction proxies. It is relevant for discovering candidate repositories and instructions, but it does not supply Receipt's double-reviewed check outcomes. Any reuse would still require locating the replication assets, checking their terms and each underlying repository's license, reconstructing exact revisions, and having two humans label each Receipt case.
