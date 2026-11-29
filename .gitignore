@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+release/
+.DS_Store
+.receipt/
+receipt.json
+receipt.sarif
+rules.candidates.yaml

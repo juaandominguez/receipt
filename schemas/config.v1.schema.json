@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt Configuration v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "gate": {
+      "default": "warn",
+      "type": "string",
+      "enum": [
+        "warn",
+        "fail"
+      ]
+    },
+    "ignoredPaths": {
+      "default": [
+        ".git/**",
+        "node_modules/**",
+        "dist/**",
+        ".receipt/**",
+        "receipt.json",
+        "receipt.sarif",
+        "rules.candidates.yaml"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!\\/)(?!.*(?:^|\\/)\\.\\.(?:\\/|$))(?!.*\\\\).+$"
+      }
+    },
+    "instructionSources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^(?!\\/)(?!.*(?:^|\\/)\\.\\.(?:\\/|$))(?!.*\\\\).+$"
+      }
+    },
+    "agentPatterns": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "bot-login",
+              "co-author",
+              "branch",
+              "label"
+            ]
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+          }
+        },
+        "required": [
+          "agent",
+          "source",
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false
+}
