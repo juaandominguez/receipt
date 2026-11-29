@@ -1,0 +1,11 @@
+version: 1
+gate: warn
+agentPatterns: []
+ignoredPaths:
+  - .git/**
+  - node_modules/**
+  - dist/**
+  - .receipt/**
+  - receipt.json
+  - receipt.sarif
+  - rules.candidates.yaml

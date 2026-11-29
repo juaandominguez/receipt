@@ -1,0 +1,23 @@
+version: 1
+rules:
+  - id: no-todo-in-source
+    text: Never add TODO markers to source files
+    source:
+      file: AGENTS.md
+      line: 1
+    severity: error
+    check:
+      type: diff-regex
+      pattern: TODO
+      paths:
+        - src/**
+  - id: source-change-needs-test
+    text: Every source change must include a corresponding test change
+    source:
+      file: AGENTS.md
+      line: 2
+    severity: error
+    check:
+      type: source-requires-test
+      source: src/**/*.ts
+      tests: tests/**/*.test.ts
