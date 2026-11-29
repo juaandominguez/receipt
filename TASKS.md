@@ -13,7 +13,7 @@ Statuses: `BACKLOG`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
 | DONE        | Add regression and CLI integration coverage | 22+ tests across schemas, checks, extraction, Git edge cases, receipt output, and CLI flow                                                                                   |
 | DONE        | Finish first-run experience                 | Example repo, install quick start under five minutes, rule authoring guide, receipt explanation                                                                              |
 | IN_PROGRESS | Add labelled accuracy benchmark             | Reproducible labels and false positive/negative, runtime, setup metrics; target <10% false positives over >=200 labelled findings from authorized sources before public v0.2 |
-| REVIEW      | Measure 500-file CLI performance            | Harness meets p50 <10s and p95 <60s locally (Node 24/Linux: 2.11s/2.24s over 15 runs); repeat across supported Node.js and operating-system matrix                           |
+| REVIEW      | Measure 500-file CLI performance            | Node 24.22.3/Linux x64, Ryzen 7 3700X: p50 2.180s, p95/max 2.302s over 15 runs; repeat across supported Node.js and operating-system matrix                                  |
 
 ## Milestone 1 — Open-source MVP readiness
 
