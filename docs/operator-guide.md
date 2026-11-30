@@ -49,7 +49,7 @@ Receipt writes `receipt.json` and `receipt.sarif` atomically. An empty lockfile 
 
 `receipt.yaml` may narrow instruction discovery with repository-relative `instructionSources` globs and map agent metadata using `agentPatterns`. Patterns are literal, case-insensitive substrings with a maximum of 50 entries; they are not regular expressions. Review these mappings for collisions and keep them scoped to known bot logins, branch names, labels, or co-author text. Attribution falls back to `unknown` when evidence is absent.
 
-Supported deterministic checks are `required-path`, `forbidden-path`, `glob`, `diff-regex`, `source-requires-test`, `dependency-allowlist`, `dependency-denylist`, and `naming-pattern`. See [rule authoring](rules.md) for definitions and examples.
+Supported deterministic checks are `required-path`, `forbidden-path`, `glob`, `diff-regex`, `source-requires-test`, `dependency-allowlist`, `dependency-denylist`, `naming-pattern`, `forbidden-import`, and `forbidden-call`. Structural checks parse changed JavaScript and TypeScript files in a bounded worker; see [rule authoring](rules.md) for scope, limits, and examples.
 
 ## Use the GitHub Action carefully
 

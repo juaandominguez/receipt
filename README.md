@@ -67,7 +67,7 @@ rules:
       tests: '**/*.{test,spec}.{ts,tsx,js,jsx}'
 ```
 
-Rules must be reviewed and committed by the repository owner. A missing or unreadable source file is reported as `cannot-verify`, never as a pass. Regex checks run in a worker with a time limit and bounded line/file input; unsupported or too-large inputs become `cannot-verify`.
+Rules must be reviewed and committed by the repository owner. A missing or unreadable source file is reported as `cannot-verify`, never as a pass. Regex checks run in a worker with a time limit and bounded line/file input. Structural checks parse changed JavaScript and TypeScript files in a bounded worker. Unsupported, unreadable, invalid, or oversized inputs become `cannot-verify`.
 
 ## Privacy and limitations
 
