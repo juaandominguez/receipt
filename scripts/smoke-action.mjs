@@ -215,13 +215,36 @@ async function verifyCommentLifecycle() {
     throw new Error('Comment helper made an API call for a fork pull request.');
   if (!warnings.some((message) => message.includes('skipped for a fork pull request')))
     throw new Error('Comment helper did not explain the fork comment skip.');
+
+  const hostileRequests = [];
+  const hostileWarnings = [];
+  await updatePullRequestComment({
+    ...context,
+    fetchImpl: async (url, options) => {
+      hostileRequests.push({ url, ...options });
+      return mockResponse([], {
+        link: '<https://attacker.invalid/collect?per_page=100&page=2>; rel="next"',
+      });
+    },
+    warn: (message) => hostileWarnings.push(message),
+  });
+  if (
+    hostileRequests.length !== 1 ||
+    hostileRequests[0]?.url !==
+      'https://api.github.invalid/repos/receipt/smoke/issues/12/comments?per_page=100' ||
+    hostileRequests[0]?.headers.authorization !== 'Bearer local-smoke-token' ||
+    hostileRequests[0]?.method
+  )
+    throw new Error('Comment helper followed an untrusted pagination URL or wrote a comment.');
+  if (!hostileWarnings.some((message) => message.includes('unexpected URL')))
+    throw new Error('Comment helper did not reject an untrusted pagination URL.');
 }
 
-function mockResponse(value) {
+function mockResponse(value, responseHeaders = {}) {
   return {
     ok: true,
     status: 200,
-    headers: { get: () => null },
+    headers: { get: (name) => responseHeaders[name.toLowerCase()] ?? null },
     json: async () => value,
   };
 }

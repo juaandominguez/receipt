@@ -1,8 +1,10 @@
 import { Console } from 'node:console';
 import process from 'node:process';
+import { URL } from 'node:url';
 
 const marker = '<!-- receipt-report:com.receipt.check -->';
 const logger = new Console(process.stdout, process.stderr);
+const maxCommentPages = 100;
 
 export async function updatePullRequestComment({
   event,
@@ -39,10 +41,28 @@ export async function updatePullRequestComment({
     warn('Receipt comment skipped because GITHUB_REPOSITORY is invalid.');
     return '';
   }
-  const api = apiUrl.replace(/\/$/u, '');
+  let apiBase;
+  try {
+    apiBase = new URL(apiUrl);
+  } catch {
+    warn('Receipt comment skipped because the GitHub API URL is invalid.');
+    return '';
+  }
+  if (
+    apiBase.protocol !== 'https:' ||
+    apiBase.username ||
+    apiBase.password ||
+    apiBase.search ||
+    apiBase.hash
+  ) {
+    warn('Receipt comment skipped because the GitHub API URL is not a trusted HTTPS base.');
+    return '';
+  }
+  const api = apiBase.origin + apiBase.pathname.replace(/\/+$/u, '');
   const repositoryPath =
     '/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repository);
-  const endpoint = api + repositoryPath + '/issues/' + pull.number + '/comments';
+  const endpointUrl = new URL(api + repositoryPath + '/issues/' + pull.number + '/comments');
+  const endpoint = endpointUrl.href;
   const headers = {
     accept: 'application/vnd.github+json',
     authorization: 'Bearer ' + token,
@@ -51,25 +71,44 @@ export async function updatePullRequestComment({
   };
 
   try {
-    const comments = [];
-    let next = endpoint + '?per_page=100';
-    for (let page = 0; next && page < 100; page += 1) {
+    let existing;
+    const firstPage = new URL(endpoint);
+    firstPage.searchParams.set('per_page', '100');
+    let next = firstPage.href;
+    let pages = 0;
+    while (next) {
+      if (pages >= maxCommentPages) throw new Error('comment pagination exceeded the safety limit');
+      pages += 1;
       const response = await fetchImpl(next, {
         headers,
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
-      comments.push(...(await response.json()));
+      const comments = await response.json();
+      if (!Array.isArray(comments)) throw new Error('GitHub returned malformed comments');
+      existing = comments.find((item) => item?.user?.type === 'Bot' && item.body?.includes(marker));
+      if (existing) break;
       const link = response.headers.get('link') ?? '';
-      next =
-        link
-          .split(',')
-          .find((part) => part.includes('rel="next"'))
-          ?.match(/<([^>]+)>/)?.[1] ?? '';
+      const linkTarget = link
+        .split(',')
+        .find((part) => part.includes('rel="next"'))
+        ?.match(/<([^>]+)>/)?.[1];
+      if (!linkTarget) {
+        next = '';
+        continue;
+      }
+      const nextUrl = new URL(linkTarget, apiBase);
+      if (
+        nextUrl.origin !== apiBase.origin ||
+        nextUrl.pathname !== endpointUrl.pathname ||
+        nextUrl.username ||
+        nextUrl.password ||
+        nextUrl.hash
+      )
+        throw new Error('GitHub comments pagination returned an unexpected URL');
+      next = nextUrl.href;
     }
-
-    const existing = comments.find(
-      (item) => item.user?.type === 'Bot' && item.body?.includes(marker),
-    );
+    if (existing && (!Number.isSafeInteger(existing.id) || existing.id < 1))
+      throw new Error('GitHub returned an invalid comment ID');
     const body = [
       marker,
       '### Receipt',
