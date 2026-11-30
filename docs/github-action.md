@@ -38,7 +38,7 @@ jobs:
 
 Set `gate` to `warn` or `fail` to override the repository configuration. With `config`, the action honors `receipt.yaml`. The action step fails on error-severity violations in fail mode; in warn mode it succeeds and reports `warning` through its `result` output.
 
-The optional comment path needs `pull-requests: write`. It creates one comment with counts only, then edits that bot-owned comment on later runs. For fork pull requests, GitHub gives the workflow a read-only token; Receipt skips the comment and still reports the check and receipt paths. The example serializes runs by pull request to prevent overlapping comment updates.
+The optional comment path needs `pull-requests: write`. It creates one comment with counts only, then edits that bot-owned comment on later runs. Pagination links are followed only when they stay on the configured GitHub API origin and the exact issue-comment endpoint; lookup stops after 100 pages. For fork pull requests, GitHub gives the workflow a read-only token; Receipt skips the comment and still reports the check and receipt paths. The example serializes runs by pull request to prevent overlapping comment updates.
 
 `upload-artifacts: true` stores both reports for seven days using a pinned upload Action. It defaults to false because JSON and SARIF evidence can contain changed source lines. The output paths are available regardless, so a workflow can also handle report retention itself.
 
