@@ -18,7 +18,9 @@ Consumers can verify downloaded assets with `sha256sum -c receipt-vVERSION.SHA25
 
 ## Local release rehearsal
 
-On 2026-11-30, a temporary clone with a throwaway local annotated `v0.1.0` tag ran the artifact preparation and checksum verification scripts. They produced a source archive, a CycloneDX SBOM with 198 components, and a SHA-256 manifest; the verifier passed. The archive contained 124 files and no private benchmark data, local reports, dependency tree, or build output. This rehearsal verifies local packaging and checksum handling only. It does not verify signed-tag enforcement, a hosted runner, GitHub artifact attestation, or a public release.
+On 2026-11-30, a temporary clone with a throwaway local annotated `v0.1.0` tag ran the artifact preparation and checksum verification scripts. They produced a source archive, a CycloneDX SBOM with 198 components, and a SHA-256 manifest; the verifier passed. The archive contained 124 files and no private benchmark data, local reports, dependency tree, or build output. This rehearsal verifies local packaging and checksum handling only.
+
+The exact signed-tag verification script from the release workflow was also extracted and run in a disposable clone with a throwaway GPG signing key. It accepted a tag signed by the configured full fingerprint and rejected the same signed tag when given a different, syntactically valid fingerprint. No tag was pushed and no repository variables were changed. This does not verify a hosted runner, GitHub artifact attestation, or a public release.
 
 ## Incident response before hosted service
 
