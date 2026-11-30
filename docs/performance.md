@@ -15,4 +15,11 @@ This synthetic load test measures performance only. It does not establish accura
 
 ## Latest local measurement
 
-Run on 2026-11-29 with Node.js 24.22.3 on Linux x64 (AMD Ryzen 7 3700X): 500 changed files, eight deterministic rules, two warmups, and 15 measured checks. The observed p50 was 2.180 seconds; p95 and maximum were 2.302 seconds. Both local timing targets were met. This single synthetic run does not replace the Node.js 22/24 Linux/macOS matrix or customer workload validation.
+Run on 2026-11-30 with 500 changed files, eight deterministic rules, two warmups, and 15 measured checks on Linux x64 (AMD Ryzen 7 3700X):
+
+| Node.js |     p50 | p95 / max | Targets |
+| ------- | ------: | --------: | ------- |
+| 22.23.5 | 2.080 s |   2.202 s | Met     |
+| 24.22.3 | 1.910 s |   2.136 s | Met     |
+
+The CI matrix now runs this harness on Node.js 22 and 24 on Linux and macOS after the full quality gate. The two local Linux measurements meet the targets; hosted Linux/macOS results and customer workload validation remain separate evidence.

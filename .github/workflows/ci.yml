@@ -42,3 +42,6 @@ jobs:
 
       - name: Run formatting, lint, types, build, and tests
         run: pnpm check
+
+      - name: Measure 500-file CLI performance
+        run: node scripts/performance.mjs
