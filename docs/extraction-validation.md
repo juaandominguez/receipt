@@ -41,6 +41,10 @@ For each item, choose one rating:
 
 Count only `sensible` in the numerator; count all completed ratings, including `borderline`, in the denominator. The plan's 70% threshold is met only if at least 70% of the 87 items are marked sensible. Record failures by repository and candidate type before changing the extractor, then repeat with a fresh pinned sample to avoid optimizing only for this corpus.
 
+## Result
+
+The project owner completed all 87 ratings on 2026-11-30. There were 62 `sensible`, 8 `borderline`, and 17 `not-sensible` candidates. Counting borderline ratings outside the numerator gives 62/87, or 71.3%, so the 70% threshold is met for this exploratory sample. The result is not a statistically representative estimate of all 524 candidates or a claim about accuracy on code changes.
+
 The owner-only corpus and review packet are stored under `.receipt/extraction-review/2026-09-top100-v2/` and are ignored by Git. `review-packet.csv` is the editable copy; `review-packet.json` contains the same items and source hashes. Keep source text and reviewer notes private unless separately cleared for redistribution. The pinned links above and the checked-in extraction implementation are sufficient to reproduce the baseline. Review repository policies before any use beyond this bounded private evaluation.
 
 This usefulness review is separate from the accuracy benchmark in [benchmark.md](benchmark.md). It does not label code changes, measure false positives or negatives, or satisfy the requirement for 200 independently reviewed accuracy cases.
