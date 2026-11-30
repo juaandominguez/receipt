@@ -29,4 +29,4 @@ CI and release workflows also run `pnpm security:audit` against production depen
 
 ## License and public contribution status
 
-The project license has not been selected. Public contributions and redistribution are not enabled until the owner completes license and launch review.
+The private project currently includes an Apache-2.0 `LICENSE` file and matching package metadata. This records the selected license; it does not authorize a public launch or external contribution intake. Keep the repository private until the owner completes license/name and employment/IP review and explicitly authorizes publication.
