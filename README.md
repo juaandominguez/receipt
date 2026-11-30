@@ -48,7 +48,7 @@ The optional [performance harness](docs/performance.md) measures full CLI latenc
 
 ## Project operations
 
-See the [operator guide](docs/operator-guide.md) for installation, repository setup, safe Action rollout, scanning, and troubleshooting. The [landing page](site/index.html) is a private prototype overview.
+See the [operator guide](docs/operator-guide.md) for installation, repository setup, safe Action rollout, scanning, and troubleshooting. The [changelog](CHANGELOG.md) records unreleased private-prototype work. The [landing page](site/index.html) is a private prototype overview.
 
 This workspace is a private prototype. Public distribution remains gated on validation, applicable employment/IP clearance, license and name review, and owner authorization. See the [roadmap](ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [release operations](RELEASING.md) before proposing changes or preparing a release. GitHub issue and pull request templates are in `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
 
