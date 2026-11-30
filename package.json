@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "action:check": "node scripts/validate-action.mjs",
     "action:smoke": "node scripts/smoke-action.mjs",
-    "security:audit": "pnpm audit --prod",
+    "security:audit": "pnpm audit",
     "benchmark": "pnpm build && node scripts/benchmark.mjs",
     "benchmark:smoke": "node scripts/benchmark.mjs --dataset benchmarks/smoke.v1.json --check-smoke",
     "benchmark:review": "node scripts/benchmark-review.mjs",

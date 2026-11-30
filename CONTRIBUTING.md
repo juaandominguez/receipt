@@ -17,7 +17,7 @@ pnpm check
 
 CI runs the full check on Node.js 22 and 24 on Linux and macOS. A local run verifies the current host; only hosted CI results verify the other matrix environments.
 
-CI and release workflows also run `pnpm security:audit` against production dependencies. This separate step uses the package registry advisory service and is not included in `pnpm check`, which remains usable without network access.
+CI and release workflows also run `pnpm security:audit` against the full workspace dependency graph, including development dependencies. This separate step uses the package registry advisory service and is not included in `pnpm check`, which remains usable without network access. The repository is private, and GitHub does not currently register the dependency-review workflow; the audit therefore provides the active advisory check while hosted dependency review is investigated.
 
 ## Change expectations
 
