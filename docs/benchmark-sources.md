@@ -32,6 +32,8 @@ On 2026-11-30, two distinct reviewers independently labeled all 200 cases. They 
 
 This is a narrow pass: only one case was labeled `violation`, so precision and recall are highly sensitive to individual cases and do not establish robust performance on other repositories. The 80 unknown-attribution cases remain visibly unknown in the private candidate data; attribution is not inferred from code style. The runner cannot verify that reviewers were independent or that their labels are correct.
 
+An exploratory counterfactual changed the evaluator to the structural `forbidden-call` check while retaining the existing labels. All 200 cases returned `cannot-verify`: the reviewed fixtures contain only `AGENTS.md`, the license, and the PR diff, not the complete changed source files (1,347 in-scope test files are absent). The labels were not re-reviewed against the structural check's whole-file scope. This is a fixture limitation, not structural accuracy evidence; a structural benchmark needs complete source snapshots and a fresh review.
+
 ## Candidate research: context-file compliance studies
 
 The November 2026 study [Do They Do as They Are Told?](https://arxiv.org/abs/2611.13709) describes a corpus linking agent-authored commits to context-file snapshots and operationalized instruction proxies. It is relevant for discovering candidate repositories and instructions, but it does not supply Receipt's double-reviewed check outcomes. Any reuse would still require locating the replication assets, checking their terms and each underlying repository's license, reconstructing exact revisions, and having two humans label each Receipt case.
