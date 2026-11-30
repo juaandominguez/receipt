@@ -12,36 +12,33 @@ Receipt's local verification commands do not need network access. Only the expli
 
 ## Install and build
 
+The CLI is currently an unpublished workspace package. For private testing, build Receipt from its source checkout, then point the target repository at that checkout:
+
 ```sh
-git clone <your-repository-url>
-cd <your-repository>
+git clone <receipt-repository-url> /path/to/receipt-source
+cd /path/to/receipt-source
 pnpm install --frozen-lockfile
 pnpm build
 ```
 
-For contributors, run `pnpm check` before proposing changes. See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full quality gate.
-
-## Initialize a repository
+From a second terminal, initialize and check the repository you want to inspect:
 
 ```sh
-node /path/to/receipt/packages/cli/dist/cli.js init
+cd /path/to/your-repository
+RECEIPT_CLI=/path/to/receipt-source/packages/cli/dist/cli.js
+node "$RECEIPT_CLI" init
+node "$RECEIPT_CLI" discover
+node "$RECEIPT_CLI" extract
 ```
 
-Or install the CLI through your chosen internal distribution method. The init command creates `receipt.yaml` and an empty `rules.lock.yaml` without overwriting existing files. Commit these files only after reviewing them.
-
-Discover and draft possible instructions:
+Review `rules.candidates.yaml`, manually add at least one confirmed rule with an explicit deterministic check to `rules.lock.yaml`, then validate and check:
 
 ```sh
-receipt discover
-receipt extract
+node "$RECEIPT_CLI" validate
+node "$RECEIPT_CLI" check --gate warn
 ```
 
-`extract` makes suggestions; it does not approve them. Review `rules.candidates.yaml`, check the source and line yourself, and manually add only clear rules with deterministic checks to `rules.lock.yaml`. Validate before checking:
-
-```sh
-receipt validate
-receipt check --mode warn
-```
+Replace both placeholder paths with local paths. The `init` command creates starter `receipt.yaml` and empty `rules.lock.yaml` files without overwriting existing files. Commit these files only after reviewing them. For contributors changing Receipt itself, run `pnpm check` before proposing changes; see [CONTRIBUTING.md](../CONTRIBUTING.md) for the full quality gate.
 
 Receipt writes `receipt.json` and `receipt.sarif` atomically. An empty lockfile cannot produce a verification receipt. Missing or unreadable inputs produce `cannot-verify`, never a pass.
 
