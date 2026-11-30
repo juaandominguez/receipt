@@ -20,10 +20,10 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       reportOnFailure: true,
       thresholds: {
-        statements: 85,
-        branches: 70,
-        functions: 90,
-        lines: 87,
+        statements: 87,
+        branches: 80,
+        functions: 95,
+        lines: 89,
       },
       include: [
         'packages/schema/src/**/*.ts',

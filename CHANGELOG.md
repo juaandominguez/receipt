@@ -11,6 +11,7 @@ This file records changes intended for future Receipt releases. Entries under **
 - A composite GitHub Action with warn/fail gates, optional counts-only pull request comments, and opt-in short-lived report artifacts.
 - Reproducible research exports, synthetic benchmark smoke cases, a benchmark runner, and blinded reviewer packet tooling.
 - Node.js 22/24 CI, dependency review, production dependency auditing, and a signed-artifact release workflow scaffold.
+- Aggregate test coverage floors for statements, branches, functions, and lines.
 - Operator, contributor, security, architecture, validation, and release documentation.
 
 ### Security

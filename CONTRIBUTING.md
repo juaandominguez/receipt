@@ -13,7 +13,7 @@ pnpm install
 pnpm check
 ```
 
-`pnpm check` runs formatting checks, ESLint, Action metadata and shell validation, offline Action and synthetic benchmark smoke runs, builds, TypeScript checks, and the Vitest suite. The Git integration tests create isolated temporary repositories and do not access remote repositories.
+`pnpm check` runs formatting checks, ESLint, Action metadata and shell validation, offline Action and synthetic benchmark smoke runs, builds, TypeScript checks, and the Vitest suite. Vitest enforces aggregate minimum coverage of 87% statements, 80% branches, 95% functions, and 89% lines. The Git integration tests create isolated temporary repositories and do not access remote repositories.
 
 CI runs the full check on Node.js 22 and 24 on Linux and macOS. A local run verifies the current host; only hosted CI results verify the other matrix environments.
 
