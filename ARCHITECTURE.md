@@ -4,13 +4,13 @@ Receipt is a local-first verifier for engineering rules that people have explici
 
 ## Package boundaries
 
-| Package            | Responsibility                                                                              | Dependencies                                 |
-| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `@receipt/schema`  | Zod contracts for rules, config, findings, and receipts; generated JSON Schema              | Zod                                          |
-| `@receipt/core`    | Git change collection, deterministic checks, bounded regex worker, receipt/SARIF formatting | Schema, picomatch                            |
-| `@receipt/extract` | Instruction source discovery and pending rule-candidate drafts                              | Schema types, picomatch                      |
-| `@receipt/scan`    | Reproducible research exports from reviewed public GitHub repositories                      | Core, schema, extract                        |
-| `@receipt/cli`     | Commands, local files, terminal output, and gate exit codes                                 | Schema, core, extract, scan, Commander, YAML |
+| Package            | Responsibility                                                                                                  | Dependencies                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `@receipt/schema`  | Zod contracts for rules, config, findings, and receipts; generated JSON Schema                                  | Zod                                          |
+| `@receipt/core`    | Git change collection, deterministic checks, bounded regex and TypeScript AST workers, receipt/SARIF formatting | Schema, picomatch, TypeScript                |
+| `@receipt/extract` | Instruction source discovery and pending rule-candidate drafts                                                  | Schema types, picomatch                      |
+| `@receipt/scan`    | Reproducible research exports from reviewed public GitHub repositories                                          | Core, schema, extract                        |
+| `@receipt/cli`     | Commands, local files, terminal output, and gate exit codes                                                     | Schema, core, extract, scan, Commander, YAML |
 
 The dependency direction is CLI → core/extract/scan/schema; scan → core/extract/schema; extract → schema types; core → schema. Schema and extract do not depend on the CLI. Cloud and MCP packages remain deferred until their roadmap gates.
 
@@ -26,12 +26,13 @@ Instruction files are discovered using supported defaults or repository-relative
 - Source-requires-test checks compare changed paths against configured globs.
 - Dependency checks inspect JSON manifests without running package managers or repository code.
 - Naming checks run in the same bounded regex worker.
+- Forbidden-import and forbidden-call checks parse changed JavaScript/TypeScript files in a bounded worker. They match exact module strings and syntactic callee names without resolving aliases.
 
 `warn` is the default gate. `fail` exits nonzero for an error-severity `fail` or `cannot-verify`. Internal setup or Git errors exit with a separate CLI error code and no receipt is presented as a successful verification.
 
 ## Trust and privacy
 
-Repository files, Git status output, instruction sources, and YAML are untrusted. Receipt parses data but does not execute project code. Git diff disables external diff and text conversion drivers. Symlinks are not traversed during discovery. Text and manifest reads have explicit limits. Terminal control characters in evidence are escaped. Receipt writes local files atomically with owner-only permissions. Verification makes no network calls. Research scan network requests are explicit opt-ins, bounded, unauthenticated reads of public GitHub REST endpoints; history exports can include PR patch text. Telemetry, LLM checks, GitHub write integrations, and hosted services are out of scope.
+Repository files, Git status output, instruction sources, and YAML are untrusted. Receipt parses data but does not execute project code. Git diff disables external diff and text conversion drivers. Symlinks are not traversed during discovery. Text and manifest reads have explicit limits. Structural parsing runs in a worker with memory, file-count, input-size, and time limits. Terminal control characters in evidence are escaped. Receipt writes local files atomically with owner-only permissions. Verification makes no network calls. Research scan network requests are explicit opt-ins, bounded, unauthenticated reads of public GitHub REST endpoints; history exports can include PR patch text. Telemetry, LLM checks, GitHub write integrations, and hosted services are out of scope.
 
 ## Compatibility and versioning
 

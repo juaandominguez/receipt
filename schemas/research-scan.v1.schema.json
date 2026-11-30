@@ -95,7 +95,9 @@
                   "source-requires-test",
                   "dependency-allowlist",
                   "dependency-denylist",
-                  "naming-pattern"
+                  "naming-pattern",
+                  "forbidden-import",
+                  "forbidden-call"
                 ]
               },
               {

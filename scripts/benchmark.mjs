@@ -38,15 +38,17 @@ if (checkSmoke) {
     'forbidden-file-present': 'fail',
     'forbidden-file-absent': 'pass',
     'dependency-not-allowed': 'fail',
+    'structural-forbidden-import': 'fail',
+    'structural-forbidden-call-clean': 'pass',
     'binary-abstention': 'cannot-verify',
   };
   if (
     report.dataset.provenance !== 'synthetic-smoke' ||
     report.dataset.caseCount !== Object.keys(expected).length ||
     report.releaseCriterion.met ||
-    report.metrics.truePositive !== 6 ||
+    report.metrics.truePositive !== 7 ||
     report.metrics.falsePositive !== 0 ||
-    report.metrics.trueNegative !== 5 ||
+    report.metrics.trueNegative !== 6 ||
     report.metrics.falseNegative !== 0 ||
     report.metrics.labeledAmbiguous !== 1 ||
     Object.entries(expected).some(([id, state]) => observed[id] !== state)

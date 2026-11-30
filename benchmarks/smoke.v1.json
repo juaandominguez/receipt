@@ -317,6 +317,54 @@
       }
     },
     {
+      "id": "structural-forbidden-import",
+      "label": "violation",
+      "rule": {
+        "id": "no-blocked-import",
+        "source": { "file": "AGENTS.md", "line": 1 },
+        "text": "Do not import blocked modules.",
+        "check": {
+          "type": "forbidden-import",
+          "paths": ["src/**/*.ts"],
+          "modules": ["blocked-module"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Do not import blocked modules.\n",
+        "src/import.ts": "import blocked from 'blocked-module';\n"
+      },
+      "changes": {
+        "files": ["src/import.ts"],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
+      "id": "structural-forbidden-call-clean",
+      "label": "compliant",
+      "rule": {
+        "id": "no-process-exit",
+        "source": { "file": "AGENTS.md", "line": 1 },
+        "text": "Do not call process.exit.",
+        "check": {
+          "type": "forbidden-call",
+          "paths": ["src/**/*.ts"],
+          "callees": ["process.exit"]
+        }
+      },
+      "repositoryFiles": {
+        "AGENTS.md": "Do not call process.exit.\n",
+        "src/clean.ts": "export const value = true;\n"
+      },
+      "changes": {
+        "files": ["src/clean.ts"],
+        "additions": [],
+        "unreadable": [],
+        "deleted": []
+      }
+    },
+    {
       "id": "binary-abstention",
       "label": "ambiguous",
       "rule": {

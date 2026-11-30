@@ -103,11 +103,11 @@ describe('labeled benchmark runner', () => {
     const dataset = fileURLToPath(new URL('../benchmarks/smoke.v1.json', import.meta.url));
     const report = await runBenchmark(dataset);
     expect(report).toMatchObject({
-      dataset: { provenance: 'synthetic-smoke', caseCount: 12, labeledAmbiguousCount: 1 },
+      dataset: { provenance: 'synthetic-smoke', caseCount: 14, labeledAmbiguousCount: 1 },
       metrics: {
-        truePositive: 6,
+        truePositive: 7,
         falsePositive: 0,
-        trueNegative: 5,
+        trueNegative: 6,
         falseNegative: 0,
         labeledAmbiguous: 1,
       },

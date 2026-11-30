@@ -36,13 +36,13 @@ pnpm build
 - `validate` validates configuration and the approved lockfile.
 - `check` evaluates locked rules against changes since `HEAD`, including untracked files.
 
-Run `node packages/cli/dist/cli.js <command> --help` for options. Check types are `required-path`, `forbidden-path`, `glob`, `diff-regex`, `source-requires-test`, `dependency-allowlist`, `dependency-denylist`, and `naming-pattern`.
+Run `node packages/cli/dist/cli.js <command> --help` for options. Check types are `required-path`, `forbidden-path`, `glob`, `diff-regex`, `source-requires-test`, `dependency-allowlist`, `dependency-denylist`, `naming-pattern`, `forbidden-import`, and `forbidden-call`.
 
 For contributors, `pnpm check` runs formatting, ESLint, Action metadata/shell checks and an offline Action smoke run, build, TypeScript checks, generated-schema drift checking, and tests. CI runs this gate on Node.js 22 and 24 on Linux and macOS. When changing a shared contract, run `pnpm schema:generate`, commit the resulting files under `schemas/`, then run `pnpm check`.
 
 The optional GitHub Action checks pull request changes against the event base SHA, returns JSON/SARIF receipt paths, supports warn/fail gates, and can update one counts-only comment or upload short-lived reports when explicitly enabled. See [the Action setup and permission guide](docs/github-action.md). A full immutable Action revision and public repository are required before downstream use; publication remains gated.
 
-The benchmark harness produces reproducible, hashed reports but its included cases are synthetic smoke checks only. See [the benchmark protocol](docs/benchmark.md) for public/private provenance requirements and the human-labeled accuracy gate before any accuracy or release claim.
+The benchmark harness produces reproducible, hashed reports; included smoke cases are synthetic only. A first, double-reviewed 200-case `diff-regex` benchmark met the plan's numeric false-positive-rate threshold, but it contains only one positive case and does not validate structural checks or support broad accuracy claims. See [the benchmark protocol](docs/benchmark.md) for results, limits, and provenance requirements.
 
 The optional [performance harness](docs/performance.md) measures full CLI latency on a generated 500-file change set against the product plan's runtime targets. Its synthetic results do not establish accuracy or customer performance.
 
@@ -71,4 +71,4 @@ Rules must be reviewed and committed by the repository owner. A missing or unrea
 
 ## Privacy and limitations
 
-The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. Checks and extraction still need a labelled accuracy benchmark before being trusted as a merge gate. The repository has no external security-reporting channel until the owner completes release review.
+The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. The first labeled benchmark is narrow and does not establish reliability across repositories; keep warn mode until wider validation supports stronger gates. The repository has no external security-reporting channel until the owner completes release review.

@@ -31,7 +31,11 @@ export default defineConfig({
         'packages/extract/src/**/*.ts',
         'packages/scan/src/**/*.ts',
       ],
-      exclude: ['packages/core/src/regex-worker.ts', 'packages/schema/src/generate.ts'],
+      exclude: [
+        'packages/core/src/regex-worker.ts',
+        'packages/core/src/structural-worker.ts',
+        'packages/schema/src/generate.ts',
+      ],
     },
   },
 });

@@ -59,7 +59,7 @@ Follow [the Action setup guide](github-action.md). Pin the Action to a reviewed 
 
 The `scan` and `scan-history` commands export candidates from public GitHub repositories only after explicit confirmation. Outputs can contain source excerpts or public PR patch text; store them as carefully as source code. Review the [scanner method](research-scanner.md) and [benchmark protocol](benchmark.md) before collecting data.
 
-Synthetic smoke cases validate the harness only. They cannot satisfy the release accuracy gate. That gate requires at least 200 classifiable, non-ambiguous cases with independent human labels and adjudication. Do not describe the tool as accurate or validated until that gate and external validation are complete.
+Synthetic smoke cases validate the harness only. The first private benchmark has 200 double-reviewed, classified `diff-regex` cases and meets the plan's numeric false-positive-rate threshold, but includes only one positive case; its precision and recall estimates are therefore weak. It does not evaluate structural checks. Do not describe the tool as broadly accurate or validated, or use fail mode as a general merge gate, until wider repository and external validation support those claims.
 
 ## Performance measurement
 

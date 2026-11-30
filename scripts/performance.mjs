@@ -53,6 +53,22 @@ const RULES = [
       pattern: '^[a-z][a-z0-9-]*\\.ts$',
     },
   },
+  {
+    id: 'no-forbidden-import',
+    check: {
+      type: 'forbidden-import',
+      paths: ['src/**/*.ts'],
+      modules: ['node:child_process'],
+    },
+  },
+  {
+    id: 'no-forbidden-call',
+    check: {
+      type: 'forbidden-call',
+      paths: ['src/**/*.ts'],
+      callees: ['eval', 'process.exit'],
+    },
+  },
 ].map((rule) => ({
   ...rule,
   text: 'Follow the documented repository engineering standard.',
@@ -145,7 +161,7 @@ try {
     receipt.findings?.length !== RULES.length ||
     receipt.findings.some((finding) => finding.state !== 'pass')
   )
-    throw new Error('Performance fixture did not produce eight passing deterministic findings.');
+    throw new Error('Performance fixture did not produce ten passing deterministic findings.');
 
   const p50Ms = round(percentile(elapsed, 0.5));
   const p95Ms = round(percentile(elapsed, 0.95));

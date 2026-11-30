@@ -1,4 +1,5 @@
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
+import { lstat, open, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
 import picomatch from 'picomatch';
@@ -69,6 +70,29 @@ interface RegexResult {
   timedOut?: boolean;
 }
 
+interface StructuralFile {
+  file: string;
+  content: string;
+}
+
+interface StructuralEvidence {
+  file: string;
+  line: number;
+  text: string;
+}
+
+interface StructuralResult {
+  matches: number;
+  evidence: StructuralEvidence[];
+  invalid: StructuralEvidence[];
+}
+
+const MAX_STRUCTURAL_FILES = 500;
+const MAX_STRUCTURAL_FILE_BYTES = 2 * 1024 * 1024;
+const MAX_STRUCTURAL_TOTAL_BYTES = 25 * 1024 * 1024;
+const STRUCTURAL_TIMEOUT_MS = 10_000;
+const SOURCE_EXTENSION = /\.(?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$/iu;
+
 function evaluateRegex(pattern: string, flags: string, lines: string[]): Promise<RegexResult> {
   return new Promise((resolve) => {
     const worker = new Worker(new URL('../dist/regex-worker.js', import.meta.url), {
@@ -93,6 +117,145 @@ function evaluateRegex(pattern: string, flags: string, lines: string[]): Promise
       if (code !== 0) finish({ error: `Regex worker exited with code ${code}.` });
     });
   });
+}
+
+function evaluateStructural(
+  mode: 'forbidden-import' | 'forbidden-call',
+  files: StructuralFile[],
+  targets: string[],
+): Promise<StructuralResult | { error: string; timedOut?: boolean }> {
+  return new Promise((resolve) => {
+    const worker = new Worker(new URL('../dist/structural-worker.js', import.meta.url), {
+      workerData: { mode, files, targets },
+      resourceLimits: { maxOldGenerationSizeMb: 128, maxYoungGenerationSizeMb: 32, stackSizeMb: 8 },
+    });
+    let settled = false;
+    const finish = (result: StructuralResult | { error: string; timedOut?: boolean }): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      resolve(result);
+    };
+    const timeout = setTimeout(() => {
+      void worker.terminate();
+      finish({ error: `Structural parsing exceeded ${STRUCTURAL_TIMEOUT_MS} ms.`, timedOut: true });
+    }, STRUCTURAL_TIMEOUT_MS);
+    worker.once('message', (result: StructuralResult) => finish(result));
+    worker.once('error', (error) => finish({ error: error.message }));
+    worker.once('exit', (code) => {
+      if (!settled) finish({ error: `Structural worker exited with code ${code}.` });
+    });
+  });
+}
+
+async function readStructuralFiles(root: string, files: string[]): Promise<StructuralFile[]> {
+  if (files.length > MAX_STRUCTURAL_FILES)
+    throw new Error(`Structural check exceeds ${MAX_STRUCTURAL_FILES} changed source files.`);
+  const absoluteRoot = path.resolve(root);
+  const realRoot = await realpath(absoluteRoot);
+  const sources: StructuralFile[] = [];
+  let totalBytes = 0;
+  for (const file of files) {
+    const full = inside(absoluteRoot, file);
+    if (!full) throw new Error('An in-scope source path escapes the repository.');
+    const info = await lstat(full);
+    if (!info.isFile() || info.isSymbolicLink())
+      throw new Error('An in-scope source file is not a regular file.');
+    if (info.size > MAX_STRUCTURAL_FILE_BYTES)
+      throw new Error(`An in-scope source file exceeds ${MAX_STRUCTURAL_FILE_BYTES} bytes.`);
+    const flags =
+      fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0);
+    const handle = await open(full, flags);
+    let content: string;
+    try {
+      const openedInfo = await handle.stat();
+      if (!openedInfo.isFile() || openedInfo.dev !== info.dev || openedInfo.ino !== info.ino)
+        throw new Error('An in-scope source file changed while it was being opened.');
+      const realTarget = await realpath(full);
+      const relative = path.relative(realRoot, realTarget);
+      if (relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative))
+        throw new Error('An in-scope source file resolves outside the repository.');
+      const buffer = await handle.readFile();
+      if (buffer.byteLength > MAX_STRUCTURAL_FILE_BYTES)
+        throw new Error(`An in-scope source file exceeds ${MAX_STRUCTURAL_FILE_BYTES} bytes.`);
+      if (buffer.includes(0)) throw new Error('An in-scope source file is binary.');
+      totalBytes += buffer.byteLength;
+      if (totalBytes > MAX_STRUCTURAL_TOTAL_BYTES)
+        throw new Error(`Structural input exceeds ${MAX_STRUCTURAL_TOTAL_BYTES} bytes.`);
+      try {
+        content = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      } catch {
+        throw new Error('An in-scope source file is not valid UTF-8.');
+      }
+    } finally {
+      await handle.close();
+    }
+    sources.push({ file, content });
+  }
+  return sources;
+}
+
+async function evaluateStructuralRule(
+  root: string,
+  rule: Rule,
+  changes: Changes,
+): Promise<Finding> {
+  const check = rule.check;
+  if (check.type !== 'forbidden-import' && check.type !== 'forbidden-call')
+    return finding(rule, 'cannot-verify', 'Unsupported structural rule type.');
+  const matchers = check.paths.map((pattern) => picomatch(pattern));
+  const scoped = changes.files.filter((file) => matchers.some((matcher) => matcher(file)));
+  if (!scoped.length)
+    return finding(rule, 'not-applicable', 'No changed paths match this rule scope.');
+  const files = scoped.filter((file) => !changes.deleted.has(file));
+  if (!files.length)
+    return finding(rule, 'not-applicable', 'No non-deleted changed paths match this rule scope.');
+  const unreadable = changes.unreadable.filter(
+    (file) => !changes.deleted.has(file) && matchers.some((matcher) => matcher(file)),
+  );
+  if (unreadable.length)
+    return finding(
+      rule,
+      'cannot-verify',
+      `Could not read ${unreadable.length} in-scope changed file(s).`,
+      unreadable
+        .slice(0, 20)
+        .map((file) => ({ file, text: 'File could not be read as source text.' })),
+    );
+  const unsupported = files.filter((file) => !SOURCE_EXTENSION.test(file));
+  if (unsupported.length)
+    return finding(
+      rule,
+      'cannot-verify',
+      `${unsupported.length} in-scope file(s) do not use a supported JavaScript or TypeScript extension.`,
+      unsupported.slice(0, 20).map((file) => ({ file, text: 'Unsupported source file type.' })),
+    );
+  const sources = await readStructuralFiles(root, files);
+  const targets = check.type === 'forbidden-import' ? check.modules : check.callees;
+  const result = await evaluateStructural(check.type, sources, targets);
+  if ('error' in result) return finding(rule, 'cannot-verify', result.error);
+  if (result.invalid.length)
+    return finding(
+      rule,
+      'cannot-verify',
+      `Could not parse ${result.invalid.length} in-scope source file(s).`,
+      result.invalid.slice(0, 20),
+    );
+  if (result.matches)
+    return finding(
+      rule,
+      'fail',
+      `Found ${result.matches} forbidden ${check.type === 'forbidden-import' ? 'import' : 'call'} occurrence(s).`,
+      result.evidence,
+    );
+  return finding(
+    rule,
+    'pass',
+    `Checked ${sources.length} changed source file(s); no forbidden ${check.type === 'forbidden-import' ? 'import' : 'call'} was found.`,
+    sources
+      .slice(0, 3)
+      .map((source) => ({ file: source.file, text: 'Source parsed successfully.' })),
+  );
 }
 
 export async function evaluateRule(root: string, rule: Rule, changes: Changes): Promise<Finding> {
@@ -353,6 +516,9 @@ export async function evaluateRule(root: string, rule: Rule, changes: Changes): 
               relevant.map((file) => ({ file, text: 'Filename matches.' })),
             );
       }
+      case 'forbidden-import':
+      case 'forbidden-call':
+        return await evaluateStructuralRule(root, rule, changes);
     }
   } catch (error) {
     return finding(rule, 'cannot-verify', `Check could not complete: ${(error as Error).message}`);

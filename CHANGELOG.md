@@ -9,6 +9,7 @@ This file records changes intended for future Receipt releases. Entries under **
 - A TypeScript and pnpm workspace for shared contracts, deterministic checks, rule extraction, research scanning, and the local CLI.
 - CLI workflows to initialize a repository, discover instruction files, draft candidate rules, validate human-approved rules, and emit JSON and SARIF receipts.
 - A composite GitHub Action with warn/fail gates, optional counts-only pull request comments, and opt-in short-lived report artifacts.
+- Bounded JavaScript/TypeScript structural checks for exact forbidden imports and call expressions.
 - Reproducible research exports, synthetic benchmark smoke cases, a benchmark runner, and blinded reviewer packet tooling.
 - Node.js 22/24 CI, dependency review, production dependency auditing, and a signed-artifact release workflow scaffold.
 - Aggregate test coverage floors for statements, branches, functions, and lines.
@@ -22,5 +23,5 @@ This file records changes intended for future Receipt releases. Entries under **
 ### Validation status
 
 - The 87-item extraction usefulness sample met its exploratory 70% threshold (62 sensible, 8 borderline, 17 not-sensible).
-- The 200-case accuracy benchmark is staged for independent human review. No false-positive or false-negative rate has been established, and synthetic smoke cases do not count as accuracy evidence.
+- A double-reviewed 200-case Next.js `diff-regex` benchmark met the plan's numeric false-positive-rate criterion at 0.50%. It contained only one positive case, so its 50% precision and 100% recall are not reliable broad accuracy estimates; it does not validate the structural checks, and the dataset and report remain private.
 - This prototype has no public release authorization. Its package version is internal metadata, not a published release.

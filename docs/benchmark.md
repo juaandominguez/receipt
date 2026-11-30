@@ -50,4 +50,8 @@ A `cannot-verify` result is an abstention, not a pass. The false-positive rate d
 
 The release criterion remains unmet until at least 200 classified, non-ambiguous human-labeled cases from authorized repositories produce a false-positive rate below 10%. `cannot-verify` abstentions and ambiguous labels do not count toward the 200 classified cases; abstentions remain visible in the report and are never treated as passes. Suitable licensed public repositories can support early validation, as allowed by the product plan, but they do not demonstrate performance on proprietary customer code. The runner cannot establish data authorization, source-policy compliance, or label quality. Keep benchmark datasets outside the public repository unless the owner separately clears their content and license.
 
+## Current private result
+
+The 200-case Next.js sample has been independently labeled by two distinct reviewers, who agreed on all cases. The benchmark classified all 200 cases with no abstentions and measured a 0.50% false-positive rate, meeting the numeric criterion above. All cases use `diff-regex`; structural checks are not represented. The sample has only one `violation` case, however: precision is 50% and recall is 100%, so those estimates are highly sensitive to that single positive. This result is not broad accuracy evidence and does not establish suitability for customer repositories or a general fail-mode merge gate. See the [source review](benchmark-sources.md) for the pinned code revision, dataset hash, and private storage boundary.
+
 See the [benchmark source review](benchmark-sources.md) for the assessment of existing public datasets and the criteria for selecting source repositories.

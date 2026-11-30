@@ -70,6 +70,20 @@ const commonRule = {
         pattern: z.string().min(1).max(256),
       })
       .strict(),
+    z
+      .object({
+        type: z.literal('forbidden-import'),
+        paths: z.array(repositoryGlobSchema).min(1).max(100),
+        modules: z.array(z.string().min(1).max(256)).min(1).max(100),
+      })
+      .strict(),
+    z
+      .object({
+        type: z.literal('forbidden-call'),
+        paths: z.array(repositoryGlobSchema).min(1).max(100),
+        callees: z.array(z.string().min(1).max(256)).min(1).max(100),
+      })
+      .strict(),
   ]),
 };
 export const ruleSchema = z.object(commonRule).strict();
@@ -84,6 +98,8 @@ export const suggestedCheckTypeSchema = z
     'dependency-allowlist',
     'dependency-denylist',
     'naming-pattern',
+    'forbidden-import',
+    'forbidden-call',
   ])
   .nullable();
 

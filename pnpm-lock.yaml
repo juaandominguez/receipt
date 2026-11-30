@@ -90,6 +90,9 @@ importers:
       picomatch:
         specifier: ^4.0.2
         version: 4.0.7
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
     devDependencies:
       '@types/node':
         specifier: ^22.13.10
@@ -97,9 +100,6 @@ importers:
       '@types/picomatch':
         specifier: ^3.0.2
         version: 3.0.2
-      typescript:
-        specifier: ^5.8.2
-        version: 5.9.3
 
   packages/extract:
     dependencies:
