@@ -34,8 +34,6 @@ receipt scan \
 
 Fetch mode uses unauthenticated HTTPS requests only to `api.github.com`, so private repositories and credentials are not used. It records the resolved full commit SHA, checks GitHub's SPDX metadata against the supplied identifier, rejects truncated trees, and downloads only supported tracked instruction blobs. Safety limits are 100,000 tree entries, 50 instruction files, 1 MiB per file, 25 MiB total, and bounded API response bodies. The unauthenticated GitHub API has a low hourly request quota; a scan uses three metadata/tree requests plus one request per supported file. Failures are reported rather than producing partial exports.
 
-## Data and permission boundaries
-
 ## Pull request history export
 
 For research involving actual merged changes, use `scan-history`. It requires `--confirm-public-license-and-policy`, checks the repository's public visibility and GitHub SPDX metadata, and only contacts the unauthenticated public GitHub REST API:
@@ -56,6 +54,8 @@ The export records the default-branch revision used for the scan and each PR's n
 This uses GitHub's public [pull request listing](https://docs.github.com/en/rest/pulls/pulls#list-pull-requests) and [pull request files](https://docs.github.com/en/rest/pulls/pulls#list-pull-requests-files) endpoints. GitHub documents public access without authentication and publishes the applicable [REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). The export records a snapshot timestamp and pinned commits; the PR listing may change between pages as repository activity changes, so archive the export itself when reproducing a research sample.
 
 History exports contain code copied from public PR patches. Keep them private while reviewing license notices, project policies, contributor data implications, and employment/IP constraints; inspect each export before sharing. These exports are research inputs, not adjudicated benchmark labels. They do not establish whether the changed code violates a rule or whether attribution is correct.
+
+## Data and permission boundaries
 
 The operator must verify that the repository is public, identify its SPDX license from the repository's license record, and check project-specific policies at the scanned revision. The confirmation flag records explicit operator intent; it cannot establish legal permission or policy compliance. Local candidate-scan mode does not query GitHub. Fetch mode queries only the public REST API for repository metadata, commit/tree data, and selected blobs. `scan-history` reads closed PR metadata, per-PR file changes, and the PR head commit message. Neither mode creates human labels or establishes Receipt accuracy.
 
