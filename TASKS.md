@@ -18,14 +18,14 @@ Statuses: `BACKLOG`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `DONE`.
 
 ## Milestone 1 — Open-source MVP readiness
 
-| Status  | Task                                       | Acceptance criteria                                                                                                                                               |
-| ------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REVIEW  | CI and supply-chain baseline               | Node 22/24 on Linux/macOS, immutable Action pins, frozen lockfile install, dependency review and audit, formatting, lint, types, build, tests, narrow permissions |
-| REVIEW  | Contribution and security operations       | Contributor guide, security reporting instructions, release checklist, update cadence, support expectations, structured issue and PR templates                    |
-| REVIEW  | Agent attribution                          | Co-author, bot, PR-label, branch, or note evidence with confirmed/probable/unknown distinctions; receipts identify repo, PR, base, and head                       |
-| REVIEW  | GitHub Action                              | Least privilege, fork-safe PR handling, one updated PR comment, check status, warn/fail gate, JSON/SARIF artifacts                                                |
-| REVIEW  | Release supply chain                       | SBOM, signed tags/artifacts, provenance, checksum verification, dependency review, no secret-bearing build logs                                                   |
-| BLOCKED | Publish repository and select license/name | User decision, applicable employment/IP clearance, license/name review, and explicit authorization to publish                                                     |
+| Status  | Task                                           | Acceptance criteria                                                                                                                                                              |
+| ------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REVIEW  | CI and supply-chain baseline                   | Node 22/24 on Linux/macOS, immutable Action pins, frozen lockfile install, dependency review and audit, formatting, lint, types, build, tests, narrow permissions                |
+| REVIEW  | Contribution and security operations           | Contributor guide, security reporting instructions, release checklist, update cadence, support expectations, structured issue and PR templates                                   |
+| REVIEW  | Agent attribution                              | Co-author, bot, PR-label, branch, or note evidence with confirmed/probable/unknown distinctions; receipts identify repo, PR, base, and head                                      |
+| REVIEW  | GitHub Action                                  | Least privilege, fork-safe PR handling, one updated PR comment, check status, warn/fail gate, JSON/SARIF artifacts                                                               |
+| REVIEW  | Release supply chain                           | SBOM, signed tags/artifacts, provenance, checksum verification, dependency review, no secret-bearing build logs                                                                  |
+| BLOCKED | Publish repository and finalize release review | Apache-2.0 selected and included in the private repo; still need name review, applicable employment/IP clearance for public release, and explicit owner authorization to publish |
 
 ## Milestone 2 — Validation and distribution
 

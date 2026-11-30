@@ -1,6 +1,6 @@
 # Receipt
 
-Receipt checks whether local code changes follow engineering rules that a human has explicitly approved. Its verification commands work locally without network access; the research scanner uses the network only when explicitly invoked with `scan --fetch` or `scan-history`. This workspace is a private prototype; customer validation, licensing, name review, employment/IP clearance, and public release are separate gates.
+Receipt checks whether local code changes follow engineering rules that a human has explicitly approved. Its verification commands work locally without network access; the research scanner uses the network only when explicitly invoked with `scan --fetch` or `scan-history`. This workspace is a private prototype. Apache-2.0 is selected and its license text is included, but public release remains gated on license/name review, employment/IP clearance, customer validation, and owner authorization.
 
 ## Quick start
 
@@ -71,4 +71,4 @@ Rules must be reviewed and committed by the repository owner. A missing or unrea
 
 ## Privacy and limitations
 
-The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. Checks and extraction still need a labelled benchmark before being trusted as a merge gate. The repository has no public license or external security-reporting channel until the owner completes release review.
+The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. Checks and extraction still need a labelled accuracy benchmark before being trusted as a merge gate. The repository has no external security-reporting channel until the owner completes release review.
