@@ -94,4 +94,49 @@ describe('receipt output', () => {
       }),
     ]);
   });
+
+  it('maps non-error severity and omits evidence without a file or line', () => {
+    const warning = {
+      ruleId: 'uncertain',
+      source: { file: 'AGENTS.md', line: 8 },
+      state: 'cannot-verify' as const,
+      severity: 'warning' as const,
+      message: 'Could not verify the rule',
+      evidence: [{ text: 'Required file was unavailable' }],
+      confidence: 'deterministic' as const,
+    };
+    const info = {
+      ruleId: 'informational',
+      source: { file: 'AGENTS.md', line: 9 },
+      state: 'fail' as const,
+      severity: 'info' as const,
+      message: 'Informational finding',
+      evidence: [{ file: 'docs/guide.md', text: 'Relevant text' }],
+      confidence: 'deterministic' as const,
+    };
+    const output = toSarif(makeReceipt('fixture', null, [warning, info], 'warn')) as {
+      runs: Array<{
+        results: Array<{
+          ruleId: string;
+          level: string;
+          locations: Array<{
+            physicalLocation: {
+              artifactLocation: { uri: string };
+              region?: { startLine: number };
+            };
+          }>;
+        }>;
+      }>;
+    };
+    const results = output.runs[0]!.results;
+    expect(results.find((item) => item.ruleId === 'uncertain')).toMatchObject({
+      level: 'warning',
+      locations: [],
+    });
+    const informational = results.find((item) => item.ruleId === 'informational');
+    expect(informational?.level).toBe('note');
+    expect(informational?.locations[0]?.physicalLocation).toEqual({
+      artifactLocation: { uri: 'docs/guide.md' },
+    });
+  });
 });
