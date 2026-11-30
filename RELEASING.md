@@ -6,7 +6,7 @@ Receipt has no public release authorization yet. This checklist describes the re
 
 1. Review the release scope and acceptance criteria in `TASKS.md`.
 2. Run `pnpm install --frozen-lockfile`, `pnpm security:audit`, and `pnpm check` on Node.js 22 and 24.
-3. Review [CHANGELOG.md](CHANGELOG.md), generated schema artifacts, dependency updates, dependency-review results, and benchmark results. Dependency changes must pass the pull request vulnerability review at the configured high severity threshold.
+3. Review [CHANGELOG.md](CHANGELOG.md), generated schema artifacts, dependency updates, and benchmark results. Dependency changes must pass GitHub Dependency Review at the configured high severity threshold wherever that feature is available. While the repository is private under a personal account, review the active `pnpm security:audit` result in CI; Dependency Review skips private pull requests here.
 4. Confirm no secrets, customer data, private repository paths, or unsupported claims enter the release.
 5. Create and locally verify a signed, annotated `vMAJOR.MINOR.PATCH` Git tag whose version matches `package.json`.
 6. After that tag is pushed, the release workflow repeats the quality gate on Node.js 22 and 24, creates a source archive and CycloneDX SBOM, verifies SHA-256 checksums, and generates a GitHub artifact attestation.
