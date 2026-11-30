@@ -201,6 +201,38 @@ async function verifyCommentLifecycle() {
   if (updated !== created || requests.filter((request) => request.method === 'PATCH').length !== 1)
     throw new Error('Comment helper did not update its existing report comment.');
 
+  const paginatedRequests = [];
+  let readPage = 0;
+  const paginatedUrl = await updatePullRequestComment({
+    ...context,
+    fetchImpl: async (url, options) => {
+      paginatedRequests.push({ url, ...options });
+      if (options.method === 'PATCH')
+        return mockResponse({ html_url: 'https://github.invalid/comment/84' });
+      readPage += 1;
+      if (readPage === 1)
+        return mockResponse([], {
+          link: '<https://api.github.invalid/repos/receipt/smoke/issues/12/comments?per_page=100&page=2>; rel="next"',
+        });
+      return mockResponse([
+        {
+          id: 84,
+          body: '<!-- receipt-report:com.receipt.check -->\n### Receipt',
+          user: { type: 'Bot' },
+        },
+      ]);
+    },
+  });
+  if (
+    paginatedUrl !== 'https://github.invalid/comment/84' ||
+    readPage !== 2 ||
+    paginatedRequests.filter((request) => request.method === 'PATCH').length !== 1 ||
+    paginatedRequests.some(
+      (request) => new URL(request.url).origin !== 'https://api.github.invalid',
+    )
+  )
+    throw new Error('Comment helper failed to update a comment found on a safe paginated page.');
+
   const requestCount = requests.length;
   const skipped = await updatePullRequestComment({
     ...context,
