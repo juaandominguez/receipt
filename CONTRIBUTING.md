@@ -17,7 +17,7 @@ pnpm check
 
 CI runs the full check on Node.js 22 and 24 on Linux and macOS. A local run verifies the current host; only hosted CI results verify the other matrix environments. The protected `main` branch accepts changes through pull requests and requires all four up-to-date GitHub Actions checks. Force pushes and branch deletion are disabled, conversations must be resolved, and no separate approval is required for this owner-operated private repository.
 
-CI and release workflows also run `pnpm security:audit` against the full workspace dependency graph, including development dependencies. This separate step uses the package registry advisory service and is not included in `pnpm check`, which remains usable without network access. The repository is private, and GitHub does not currently register the dependency-review workflow; the audit therefore provides the active advisory check while hosted dependency review is investigated.
+CI and release workflows also run `pnpm security:audit` against the full workspace dependency graph, including development dependencies. This separate step uses the package registry advisory service and is not included in `pnpm check`, which remains usable without network access. GitHub Dependency Review is unavailable for this private, personal-account repository, so its workflow skips private pull requests and runs after public launch (or when hosted in an eligible organization with GitHub Code Security). The full-workspace audit remains active in CI.
 
 ## Change expectations
 
