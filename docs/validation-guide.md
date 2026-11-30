@@ -15,6 +15,10 @@ Use three to five repositories that you own or are authorized to inspect. Prefer
 
 Keep benchmark fixtures in a private, access-controlled location until the source, license, and labels are cleared for redistribution. The runner requires two independent pseudonymous reviewer labels for authorized cases and a distinct adjudicator when labels disagree. See [the benchmark protocol](benchmark.md).
 
+### Initial local setup observation
+
+On 2026-11-30, a single fresh-checkout trial took 7.955 seconds from local Git clone through frozen-lockfile install, build, and the demo's first JSON/SARIF receipt. It ran on Linux x86_64 with Node.js 24.22.3 and pnpm 11.25.0 at commit `19748853ef934bbf66a4c8a285f7de6e1e37d583`. The pnpm store was warm, the clone used a local file URL, and the demo used its prepared example repository; the receipt parsed with two `fail` findings. This is a reproducible local baseline only. It excludes a cold dependency download, manual rule authoring, an unfamiliar operator, and other repositories, so it is not customer onboarding or activation evidence. Repeat on a clean machine and across authorized repositories before drawing broader conclusions.
+
 ## External problem interviews
 
 The product plan targets 10–15 engineering leaders, platform engineers, and senior developers outside the operator's employer. Conduct interviews only after confirming that this activity is permitted. The purpose is to understand recent behavior and existing workarounds, not to pitch Receipt.
