@@ -93,6 +93,24 @@ const MAX_STRUCTURAL_TOTAL_BYTES = 25 * 1024 * 1024;
 const STRUCTURAL_TIMEOUT_MS = 10_000;
 const SOURCE_EXTENSION = /\.(?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$/iu;
 
+async function readBounded(
+  handle: Awaited<ReturnType<typeof open>>,
+  maxBytes: number,
+): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  let totalBytes = 0;
+  while (totalBytes <= maxBytes) {
+    const chunk = Buffer.alloc(Math.min(64 * 1024, maxBytes + 1 - totalBytes));
+    const { bytesRead } = await handle.read(chunk, 0, chunk.byteLength, null);
+    if (bytesRead === 0) break;
+    chunks.push(chunk.subarray(0, bytesRead));
+    totalBytes += bytesRead;
+    if (totalBytes > maxBytes)
+      throw new Error(`An in-scope source file exceeds ${maxBytes} bytes.`);
+  }
+  return Buffer.concat(chunks, totalBytes);
+}
+
 function evaluateRegex(pattern: string, flags: string, lines: string[]): Promise<RegexResult> {
   return new Promise((resolve) => {
     const worker = new Worker(new URL('../dist/regex-worker.js', import.meta.url), {
@@ -175,9 +193,7 @@ async function readStructuralFiles(root: string, files: string[]): Promise<Struc
       const relative = path.relative(realRoot, realTarget);
       if (relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative))
         throw new Error('An in-scope source file resolves outside the repository.');
-      const buffer = await handle.readFile();
-      if (buffer.byteLength > MAX_STRUCTURAL_FILE_BYTES)
-        throw new Error(`An in-scope source file exceeds ${MAX_STRUCTURAL_FILE_BYTES} bytes.`);
+      const buffer = await readBounded(handle, MAX_STRUCTURAL_FILE_BYTES);
       if (buffer.includes(0)) throw new Error('An in-scope source file is binary.');
       totalBytes += buffer.byteLength;
       if (totalBytes > MAX_STRUCTURAL_TOTAL_BYTES)
