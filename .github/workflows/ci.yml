@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Audit production dependencies
+      - name: Audit workspace dependencies
         run: pnpm security:audit
 
       - name: Run formatting, lint, types, build, and tests

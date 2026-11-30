@@ -40,7 +40,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Audit production dependencies
+      - name: Audit workspace dependencies
         run: pnpm security:audit
 
       - name: Run complete quality gate
@@ -106,7 +106,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Audit production dependencies
+      - name: Audit workspace dependencies
         run: pnpm security:audit
 
       - name: Prepare source archive, SBOM, and checksums
