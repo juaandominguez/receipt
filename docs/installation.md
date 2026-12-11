@@ -22,8 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/juaandominguez/receipt/v0.2.0/scrip
 ```
 
 Maintainers and CI can install from prepared local release assets with
-`scripts/install.sh --version v0.2.0 --release-dir ./release`. This skips the GitHub asset
-download; package dependencies are still fetched if they are not cached.
+`scripts/install.sh --version v0.2.0 --release-dir ./release`. The directory must contain the versioned source archive and its `receipt-v0.2.0.SHA256SUMS` manifest. This skips the GitHub asset download; package dependencies are still fetched if they are not cached.
 
 Requirements are Node.js 22.13 or newer, npm, curl, tar, and sha256sum or shasum.
 The script verifies the downloaded source archive against the release's SHA-256 manifest,
@@ -47,7 +46,7 @@ irm https://raw.githubusercontent.com/juaandominguez/receipt/v0.2.0/scripts/inst
 
 For prepared local release assets, run
 `./scripts/install.ps1 -Version v0.2.0 -ReleaseDirectory ./release` from the source checkout.
-This skips the GitHub asset download; package dependencies are still fetched if they are not cached.
+The directory must contain the versioned source archive and its `receipt-v0.2.0.SHA256SUMS` manifest. This skips the GitHub asset download; package dependencies are still fetched if they are not cached.
 
 Requirements are Node.js 22.13 or newer, npm, Windows PowerShell 5.1 or PowerShell 7, and
 tar.exe. The script verifies the source archive, builds it locally, installs under

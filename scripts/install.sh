@@ -135,17 +135,17 @@ if [[ -d "$install_dir" ]]; then
 fi
 mkdir "$lock_dir" 2>/dev/null || fail "Another installer is already installing $version."
 
-checksums="$work_dir/SHA256SUMS"
+checksums="$work_dir/receipt-$version.SHA256SUMS"
 archive="$work_dir/$archive_name"
 if [[ -n "$release_directory" ]]; then
   [[ -d "$release_directory" ]] || fail "Release directory does not exist: $release_directory"
   release_directory="$(cd "$release_directory" && pwd -P)"
-  [[ -f "$release_directory/SHA256SUMS" && -f "$release_directory/$archive_name" ]] ||
-    fail "Release directory must contain SHA256SUMS and $archive_name."
-  cp "$release_directory/SHA256SUMS" "$checksums"
+  [[ -f "$release_directory/receipt-$version.SHA256SUMS" && -f "$release_directory/$archive_name" ]] ||
+    fail "Release directory must contain receipt-$version.SHA256SUMS and $archive_name."
+  cp "$release_directory/receipt-$version.SHA256SUMS" "$checksums"
   cp "$release_directory/$archive_name" "$archive"
 else
-  curl --fail --location --silent --show-error --retry 2 "$release_url/SHA256SUMS" -o "$checksums"
+  curl --fail --location --silent --show-error --retry 2 "$release_url/receipt-$version.SHA256SUMS" -o "$checksums"
   curl --fail --location --silent --show-error --retry 2 "$release_url/$archive_name" -o "$archive"
 fi
 

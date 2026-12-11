@@ -101,20 +101,20 @@ $workDir = Join-Path $env:TEMP "receipt-install-$([Guid]::NewGuid().ToString('N'
 $stagingDir = Join-Path $versionsDir ".staging-$Version-$([Guid]::NewGuid().ToString('N'))"
 $null = New-Item -ItemType Directory -Path $workDir, $stagingDir
 try {
-  $checksums = Join-Path $workDir 'SHA256SUMS'
+  $checksums = Join-Path $workDir "receipt-$Version.SHA256SUMS"
   $archive = Join-Path $workDir $archiveName
   if ($ReleaseDirectory) {
     $ReleaseDirectory = (Resolve-Path -LiteralPath $ReleaseDirectory).Path
-    $sourceChecksums = Join-Path $ReleaseDirectory 'SHA256SUMS'
+    $sourceChecksums = Join-Path $ReleaseDirectory "receipt-$Version.SHA256SUMS"
     $sourceArchive = Join-Path $ReleaseDirectory $archiveName
     if (-not (Test-Path -LiteralPath $sourceChecksums -PathType Leaf) -or
         -not (Test-Path -LiteralPath $sourceArchive -PathType Leaf)) {
-      Stop-Install "Release directory must contain SHA256SUMS and $archiveName."
+      Stop-Install "Release directory must contain receipt-$Version.SHA256SUMS and $archiveName."
     }
     Copy-Item -LiteralPath $sourceChecksums -Destination $checksums
     Copy-Item -LiteralPath $sourceArchive -Destination $archive
   } else {
-    Invoke-WebRequest -UseBasicParsing -Uri "$releaseUrl/SHA256SUMS" -OutFile $checksums
+    Invoke-WebRequest -UseBasicParsing -Uri "$releaseUrl/receipt-$Version.SHA256SUMS" -OutFile $checksums
     Invoke-WebRequest -UseBasicParsing -Uri "$releaseUrl/$archiveName" -OutFile $archive
   }
 
