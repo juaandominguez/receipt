@@ -59,7 +59,7 @@ jobs:
           $env:GITHUB_REF_NAME = $releaseVersion
           pnpm release:prepare
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pnpm release:verify -- release
+          pnpm release:verify
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install Receipt from local assets and run the CLI
@@ -112,6 +112,6 @@ jobs:
           release_version="v$(node -p "require('./package.json').version")"
           git -c user.name='Receipt CI' -c user.email='receipt-ci@example.invalid' tag -f -a "$release_version" -m 'Temporary installer smoke tag'
           GITHUB_REF_TYPE=tag GITHUB_REF_NAME="$release_version" pnpm release:prepare
-          pnpm release:verify -- release
+          pnpm release:verify
           ./scripts/install.sh --version "$release_version" --release-dir release
           "$HOME/.local/bin/receipt" --help
