@@ -28,21 +28,26 @@ for (const step of action.runs.steps) {
   }
 }
 
-function validateWorkflowUses(value, file) {
+function validateWorkflowUses(value, file, inheritedShell) {
   if (Array.isArray(value)) {
-    for (const item of value) validateWorkflowUses(item, file);
+    for (const item of value) validateWorkflowUses(item, file, inheritedShell);
   } else if (value && typeof value === 'object') {
+    const shell = typeof value.shell === 'string' ? value.shell : inheritedShell;
     for (const [key, item] of Object.entries(value)) {
       if (key === 'uses' && typeof item === 'string' && !/@[a-f0-9]{40}(?:\s|$)/i.test(item))
         throw new Error(
           `Workflow dependency in ${file} is not pinned to a full commit SHA: ${item}`,
         );
-      if (key === 'run' && typeof item === 'string') {
+      if (
+        key === 'run' &&
+        typeof item === 'string' &&
+        (!shell || ['bash', 'sh'].includes(shell.toLowerCase()))
+      ) {
         const syntax = spawnSync('bash', ['-n'], { input: item, encoding: 'utf8' });
         if (syntax.status !== 0)
           throw new Error(`Invalid bash in workflow ${file}: ${syntax.stderr}`);
       }
-      validateWorkflowUses(item, file);
+      validateWorkflowUses(item, file, shell);
     }
   }
 }
@@ -57,6 +62,11 @@ for (const file of await readdir(workflowDirectory)) {
     throw new Error(`GitHub workflow is malformed: ${file}`);
   validateWorkflowUses(workflow, path.join('.github', 'workflows', file));
 }
+
+const installerSource = await readFile(new URL('./install.sh', import.meta.url), 'utf8');
+const installerSyntax = spawnSync('bash', ['-n'], { input: installerSource, encoding: 'utf8' });
+if (installerSyntax.status !== 0)
+  throw new Error(`Invalid bash in scripts/install.sh: ${installerSyntax.stderr}`);
 
 const issueTemplateDirectory = new URL('../.github/ISSUE_TEMPLATE/', import.meta.url);
 for (const file of await readdir(issueTemplateDirectory)) {
