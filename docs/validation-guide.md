@@ -19,6 +19,10 @@ Keep benchmark fixtures in a private, access-controlled location until the sourc
 
 On 2026-11-30, a single fresh-checkout trial took 7.955 seconds from local Git clone through frozen-lockfile install, build, and the demo's first JSON/SARIF receipt. It ran on Linux x86_64 with Node.js 24.22.3 and pnpm 11.25.0 at commit `19748853ef934bbf66a4c8a285f7de6e1e37d583`. The pnpm store was warm, the clone used a local file URL, and the demo used its prepared example repository; the receipt parsed with two `fail` findings. This is a reproducible local baseline only. It excludes a cold dependency download, manual rule authoring, an unfamiliar operator, and other repositories, so it is not customer onboarding or activation evidence. Repeat on a clean machine and across authorized repositories before drawing broader conclusions.
 
+### Cold dependency-cache checkout and demo observation
+
+On 2026-12-11, a fresh local clone of commit `74d9bf8f4d2a5fdd61f7f15ceec0dac65751399b` ran the frozen install, build, and demo on Linux x86_64 with Node.js 24.22.3 and pnpm 11.25.0. pnpm reported 147 packages downloaded and zero reused. Clone/install/build/demo took 0.056/1.749/4.783/0.245 seconds respectively, 6.833 seconds total. The demo produced parseable JSON and SARIF receipts with the two expected deterministic `fail` findings and no `cannot-verify` outcomes. The clone was local and the operator was familiar with the project; this is a cold dependency-cache engineering observation, not an unfamiliar-user or customer activation result. It did not include Node/pnpm installation or manual rule authoring.
+
 ## External problem interviews
 
 The product plan targets 10–15 engineering leaders, platform engineers, and senior developers outside the operator's employer. Conduct interviews only after confirming that this activity is permitted. The purpose is to understand recent behavior and existing workarounds, not to pitch Receipt.
