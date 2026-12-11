@@ -21,6 +21,10 @@ version, use a release tag:
 curl -fsSL https://raw.githubusercontent.com/juaandominguez/receipt/v0.2.0/scripts/install.sh | bash -s -- --version v0.2.0
 ```
 
+Maintainers and CI can install from prepared local release assets with
+`scripts/install.sh --version v0.2.0 --release-dir ./release`. This skips the GitHub asset
+download; package dependencies are still fetched if they are not cached.
+
 Requirements are Node.js 22.13 or newer, npm, curl, tar, and sha256sum or shasum.
 The script verifies the downloaded source archive against the release's SHA-256 manifest,
 builds Receipt locally with the workspace-pinned pnpm version, and installs it under
@@ -40,6 +44,10 @@ variable before running the installer:
 $env:RECEIPT_VERSION = 'v0.2.0'
 irm https://raw.githubusercontent.com/juaandominguez/receipt/v0.2.0/scripts/install.ps1 | iex
 ```
+
+For prepared local release assets, run
+`./scripts/install.ps1 -Version v0.2.0 -ReleaseDirectory ./release` from the source checkout.
+This skips the GitHub asset download; package dependencies are still fetched if they are not cached.
 
 Requirements are Node.js 22.13 or newer, npm, Windows PowerShell 5.1 or PowerShell 7, and
 tar.exe. The script verifies the source archive, builds it locally, installs under
