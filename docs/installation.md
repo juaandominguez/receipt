@@ -1,6 +1,6 @@
 # Install Receipt
 
-+## Simple installation after release publication
+## Simple installation after release publication
 
 The release pipeline creates a **draft** GitHub Release only after signed-tag verification,
 the full Linux/macOS and Node 22/24 quality matrix, checksum verification, and artifact
