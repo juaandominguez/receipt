@@ -22,12 +22,15 @@ node packages/cli/dist/cli.js check
 
 The `extract` command writes suggestions only and refuses to overwrite a draft unless you pass `--force`. Receipt enforces only entries in `rules.lock.yaml`; an empty lockfile cannot produce a verification receipt. `receipt.yaml` can set `instructionSources` to repository-relative globs to narrow discovery and `agentPatterns` to map literal metadata patterns to agent names. Start in warn mode; check output is saved atomically to `receipt.json` and `receipt.sarif` in the repository root. `fail` mode returns a nonzero status for error-severity failures or checks that cannot verify.
 
-To see an end-to-end violation and receipt without changing your repository, run:
+To build Receipt and see an end-to-end violation and receipt without changing your repository, run:
 
 ```sh
-pnpm build
-./scripts/demo.sh
+pnpm demo
 ```
+
+This creates a temporary example repository, runs the checker, and leaves the JSON and SARIF
+receipts there for inspection. It does not modify the current repository. To try Receipt on your
+own repository instead, use the commands above after reviewing and approving its candidate rules.
 
 ## Commands
 
