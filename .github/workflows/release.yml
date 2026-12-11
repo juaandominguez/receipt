@@ -52,7 +52,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: read
+      # Required only to create a draft release after assets have been attested.
+      contents: write
       id-token: write
       attestations: write
     steps:
@@ -127,10 +128,25 @@ jobs:
           subject-path: release/receipt-${{ github.ref_name }}.tar.gz
           sbom-path: release/receipt-${{ github.ref_name }}.cdx.json
 
+      - name: Create a draft release with verified install assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" \
+            "release/receipt-$RELEASE_TAG.tar.gz" \
+            "release/receipt-$RELEASE_TAG.cdx.json" \
+            "release/receipt-$RELEASE_TAG.SHA256SUMS" \
+            --draft --verify-tag --generate-notes --title "Receipt $RELEASE_TAG"
+
       - name: Retain release assets for review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: receipt-release-${{ github.ref_name }}
-          path: release/
+          path: |
+            release/receipt-${{ github.ref_name }}.tar.gz
+            release/receipt-${{ github.ref_name }}.cdx.json
+            release/receipt-${{ github.ref_name }}.SHA256SUMS
           if-no-files-found: error
           retention-days: 7
