@@ -159,31 +159,38 @@
           <p class="eyebrow">Try it in a repository</p>
           <h2>Start locally.<br /><em>Stay in control.</em></h2>
           <p>
-            Build from source, discover project guidance, then review suggestions before approving a
-            rule. Receipt does not enforce extracted suggestions automatically.
+            Install into your user profile, then initialize the repository you want to check. Review
+            every extracted suggestion before approving rules; Receipt never enforces candidates on
+            its own.
+          </p>
+          <p class="hero-note">
+            The public install commands become available after the first approved release. Receipt
+            is currently a private prototype.
           </p>
           <a
             class="text-link"
-            href="https://github.com/juaandominguez/receipt/blob/main/docs/operator-guide.md"
+            href="https://github.com/juaandominguez/receipt/blob/main/docs/installation.md"
           >
-            Read the operator guide <span aria-hidden="true">↗</span>
+            Installation and operator guides <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="terminal" aria-label="Example commands to build and run Receipt">
+        <div class="terminal" aria-label="Install Receipt and check a repository">
           <div class="terminal-bar">
             <span></span><span></span><span></span><small>terminal</small>
           </div>
-          <pre><code><span class="terminal-comment"># In the Receipt checkout</span>
-pnpm install --frozen-lockfile
-pnpm build
+          <pre><code><span class="terminal-comment"># macOS / Linux — after a public release</span>
+curl -fsSL https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.sh | bash
+
+<span class="terminal-comment"># Windows PowerShell — after a public release</span>
+irm https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.ps1 | iex
 
 <span class="terminal-comment"># In the repository you want to review</span>
-node /path/to/receipt/packages/cli/dist/cli.js init
-node /path/to/receipt/packages/cli/dist/cli.js discover
-node /path/to/receipt/packages/cli/dist/cli.js extract
+receipt init
+receipt discover
+receipt extract
 <span class="terminal-comment"># Review candidates, approve rules, then check</span>
-node /path/to/receipt/packages/cli/dist/cli.js validate
-node /path/to/receipt/packages/cli/dist/cli.js check</code></pre>
+receipt validate
+receipt check</code></pre>
         </div>
       </section>
 
