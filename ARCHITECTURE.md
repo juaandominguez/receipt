@@ -12,7 +12,7 @@ Receipt is a local-first verifier for engineering rules that people have explici
 | `@receipt/scan`    | Reproducible research exports from reviewed public GitHub repositories                                          | Core, schema, extract                        |
 | `@receipt/cli`     | Commands, local files, terminal output, and gate exit codes                                                     | Schema, core, extract, scan, Commander, YAML |
 
-The dependency direction is CLI → core/extract/scan/schema; scan → core/extract/schema; extract → schema types; core → schema. Schema and extract do not depend on the CLI. Cloud and MCP packages remain deferred until their roadmap gates.
+The dependency direction is CLI → core/extract/scan/schema; scan → core/extract/schema; extract → schema types; core → schema. Schema and extract do not depend on the CLI. Cloud and MCP packages remain deferred until their roadmap gates. The current structural parser choice and its language limits are recorded in [ADR 0001](docs/decisions/0001-structural-parser.md).
 
 ## Data flow
 
