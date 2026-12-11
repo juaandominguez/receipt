@@ -9,7 +9,7 @@ Requires Node.js 22.13 or newer, pnpm 11.25.0, and Git.
 For end-user install commands, see [Install Receipt](docs/installation.md). The curl and PowerShell installers become usable after a public version is published; this repository is private and public release remains gated. For private development, continue with the source checkout below.
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
 node packages/cli/dist/cli.js init
 node packages/cli/dist/cli.js discover

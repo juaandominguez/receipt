@@ -9,7 +9,7 @@ Receipt is being developed as a private prototype while its validation and launc
 - Git
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm check
 ```
 
