@@ -27,6 +27,10 @@ CI and release workflows also run `pnpm security:audit` against the full workspa
 - Keep code local by default; do not add telemetry or network access without a reviewed product decision.
 - Explain the user-visible behavior and security implications in the pull request.
 
+## Update cadence and support
+
+While Receipt is private, there is no scheduled release cadence, supported-version window, external issue-response commitment, or support SLA. Do not promise updates or support. Before any external availability, the owner must publish the supported-version policy, update cadence, issue triage expectations, and support contact. Security response ownership and timing are separate launch gates in `SECURITY.md`.
+
 ## License and public contribution status
 
 The private project currently includes an Apache-2.0 `LICENSE` file and matching package metadata. This records the selected license; it does not authorize a public launch or external contribution intake. Keep the repository private until the owner completes license/name and employment/IP review and explicitly authorizes publication.

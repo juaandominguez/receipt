@@ -4,11 +4,11 @@ Receipt parses repository instructions, rule files, Git metadata, and changed fi
 
 ## Reporting a vulnerability
 
-Do not publish sensitive vulnerability details in a public issue. Once the repository is published, use GitHub's private vulnerability reporting feature if enabled, or the maintainers' private contact method listed in that repository. This private workspace has no external security-reporting endpoint configured.
+Do not publish sensitive vulnerability details in a public issue. GitHub's private vulnerability reporting form is available for public repositories; see [GitHub's configuration guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository). Receipt is private and has no external security-reporting endpoint configured. Before inviting external users, the owner must establish a private contact route; enable GitHub's reporting form when the repository becomes public and before announcing a release.
 
 ## Current support status
 
-There is no public release or support SLA yet. Before a public release, the owner must configure private reporting, define supported versions, assign security response ownership, and document a response timeline.
+There is no public release, supported-version policy, external issue-response commitment, or support SLA. Before public release, define supported versions, update cadence, issue triage, a security response owner, severity handling, and response timelines. Before accepting customer data, also complete the incident-response controls in `RELEASING.md`.
 
 ## Security expectations for changes
 
