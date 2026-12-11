@@ -4,13 +4,14 @@ set -euo pipefail
 readonly repository="juaandominguez/receipt"
 readonly pnpm_version="11.25.0"
 version="latest"
+release_directory=""
 
 usage() {
   cat <<'USAGE'
 Install Receipt from a published GitHub Release.
 
 Usage:
-  install.sh [--version latest|vMAJOR.MINOR.PATCH]
+  install.sh [--version latest|vMAJOR.MINOR.PATCH] [--release-dir DIRECTORY]
 
 Requirements:
   Node.js >=22.13.0, npm, curl, tar, and either sha256sum or shasum.
@@ -30,6 +31,11 @@ while (($#)); do
     --version)
       (($# >= 2)) || fail "--version requires a value."
       version="$2"
+      shift 2
+      ;;
+    --release-dir)
+      (($# >= 2)) || fail "--release-dir requires a directory."
+      release_directory="$2"
       shift 2
       ;;
     --help|-h)
@@ -58,6 +64,10 @@ node -e '
     process.exit(1);
   }
 ' || exit 1
+
+if [[ "$version" == "latest" && -n "$release_directory" ]]; then
+  fail "--version is required when using --release-dir."
+fi
 
 if [[ "$version" == "latest" ]]; then
   version="$(curl --fail --location --silent --show-error --retry 2 \
@@ -125,10 +135,19 @@ if [[ -d "$install_dir" ]]; then
 fi
 mkdir "$lock_dir" 2>/dev/null || fail "Another installer is already installing $version."
 
-checksums="$work_dir/SHA256SUMS"
+checksums="$work_dir/receipt-$version.SHA256SUMS"
 archive="$work_dir/$archive_name"
-curl --fail --location --silent --show-error --retry 2 "$release_url/SHA256SUMS" -o "$checksums"
-curl --fail --location --silent --show-error --retry 2 "$release_url/$archive_name" -o "$archive"
+if [[ -n "$release_directory" ]]; then
+  [[ -d "$release_directory" ]] || fail "Release directory does not exist: $release_directory"
+  release_directory="$(cd "$release_directory" && pwd -P)"
+  [[ -f "$release_directory/receipt-$version.SHA256SUMS" && -f "$release_directory/$archive_name" ]] ||
+    fail "Release directory must contain receipt-$version.SHA256SUMS and $archive_name."
+  cp "$release_directory/receipt-$version.SHA256SUMS" "$checksums"
+  cp "$release_directory/$archive_name" "$archive"
+else
+  curl --fail --location --silent --show-error --retry 2 "$release_url/receipt-$version.SHA256SUMS" -o "$checksums"
+  curl --fail --location --silent --show-error --retry 2 "$release_url/$archive_name" -o "$archive"
+fi
 
 expected_hash=""
 hash_count=0

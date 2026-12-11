@@ -23,7 +23,7 @@
     "benchmark:review": "node scripts/benchmark-review.mjs",
     "performance:benchmark": "pnpm build && node scripts/performance.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
-    "release:verify": "node scripts/verify-release.mjs",
+    "release:verify": "node scripts/verify-release.mjs release",
     "test": "vitest run --coverage",
     "check": "pnpm format:check && pnpm lint && pnpm action:check && pnpm action:smoke && pnpm build && pnpm --filter @receipt/schema schema:check && pnpm benchmark:smoke && pnpm typecheck && pnpm test"
   },
