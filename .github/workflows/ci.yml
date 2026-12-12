@@ -1,7 +1,8 @@
 name: Receipt CI
 
+# Strict main protection requires all five checks on each pull request.
+# Avoid repeating the same matrix on both branch pushes and pull request updates.
 on:
-  push:
   pull_request:
 
 permissions:
