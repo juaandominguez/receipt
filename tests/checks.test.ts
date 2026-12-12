@@ -72,6 +72,12 @@ describe('deterministic checks', () => {
     );
     expect(notChanged.state).toBe('pass');
     expect(changed.state).toBe('fail');
+    const notChangedMultiple = await evaluateRule(
+      repo,
+      rule({ type: 'glob', pattern: 'src/**', mode: 'forbid' }),
+      changeSet({ files: ['README.md', 'docs/guide.md'] }),
+    );
+    expect(notChangedMultiple.state).toBe('pass');
     const required = await evaluateRule(
       repo,
       rule({ type: 'glob', pattern: 'src/**', mode: 'require' }),

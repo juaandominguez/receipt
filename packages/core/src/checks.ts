@@ -312,7 +312,7 @@ export async function evaluateRule(root: string, rule: Rule, changes: Changes): 
       }
       case 'glob': {
         const matcher = picomatch(check.pattern);
-        const matches = changes.files.filter(matcher);
+        const matches = changes.files.filter((file) => matcher(file));
         if (check.mode === 'require')
           return matches.length
             ? finding(
@@ -409,10 +409,10 @@ export async function evaluateRule(root: string, rule: Rule, changes: Changes): 
       case 'source-requires-test': {
         const sourceMatch = picomatch(check.source);
         const testMatch = picomatch(check.tests);
-        const sources = changes.files.filter(sourceMatch);
+        const sources = changes.files.filter((file) => sourceMatch(file));
         if (!sources.length)
           return finding(rule, 'not-applicable', 'No changed source files match this rule.');
-        const tests = changes.files.filter(testMatch);
+        const tests = changes.files.filter((file) => testMatch(file));
         return tests.length
           ? finding(
               rule,
