@@ -1,6 +1,6 @@
 # Operator guide
 
-This guide is for repository maintainers running Receipt in a real codebase. Receipt is a private prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
+This guide is for repository maintainers running Receipt in a real codebase. Receipt is an early public prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Receipt's local verification commands do not need network access. Only the expli
 
 ## Install and build
 
-The CLI is currently an unpublished workspace package. For private testing, build Receipt from its source checkout, then point the target repository at that checkout:
+The CLI is currently an unpublished workspace package. For source-based use, build Receipt from its checkout, then point it at the separate target repository:
 
 ```sh
 git clone <receipt-repository-url> /path/to/receipt-source
@@ -56,7 +56,7 @@ Follow [the Action setup guide](github-action.md). Pin the Action to a reviewed 
 
 The `scan` and `scan-history` commands export candidates from public GitHub repositories only after explicit confirmation. Outputs can contain source excerpts or public PR patch text; store them as carefully as source code. Review the [scanner method](research-scanner.md) and [benchmark protocol](benchmark.md) before collecting data.
 
-Synthetic smoke cases validate the harness only. The first private benchmark has 200 double-reviewed, classified `diff-regex` cases and meets the plan's numeric false-positive-rate threshold, but includes only one positive case; its precision and recall estimates are therefore weak. It does not evaluate structural checks. Do not describe the tool as broadly accurate or validated, or use fail mode as a general merge gate, until wider repository and external validation support those claims.
+Synthetic smoke cases validate the harness only. Two private Next.js samples meet the numeric false-positive-rate threshold: a 200-case `diff-regex` sample with one positive case, and a 260-case structural sample with 248 classified cases, 12 positives, and 12 abstentions. These are narrow results from one repository; precision and recall remain sensitive to the small positive counts. Do not describe the tool as broadly accurate or validated, or use fail mode as a general merge gate, until wider repository and external validation support those claims. Separate Playwright (63-case) and Angular (29-case) samples are staged for fresh labeling, but they do not yet add accuracy evidence. See the [benchmark report](benchmark.md) for the current results and [source review](benchmark-sources.md) for the candidate and limitations.
 
 ## Performance measurement
 

@@ -1,6 +1,6 @@
 # Receipt Growth Plan
 
-This plan turns the product and growth hypotheses into evidence gates. It is for private planning only. It does not authorize external outreach, signups, public promotion, payment collection, or a product launch. Complete the applicable employment/IP, license, name, and owner-authorization gates before those activities.
+This plan turns product and growth hypotheses into evidence gates. The source repository and landing page are public as an experimental prototype. This does not authorize targeted outreach, collecting signups or personal data, taking payments, or claiming a stable product launch. Resolve applicable requirements before those activities.
 
 ## Stage A — Validate the problem and private prototype
 
@@ -25,7 +25,7 @@ These are decision thresholds, not market facts. Record evidence and counter-evi
 
 ## Landing page and prototype test
 
-The current page is a private prototype overview. After applicable activity and launch gates are clear, test whether visitors understand the problem, local-first behavior, human-approved rule model, and prototype limitations. Use a real, reproducible receipt in the demo; label illustrative interface elements clearly.
+The current page is a public prototype overview with no analytics. A structured visitor test remains pending; when permitted, test whether visitors understand the problem, local-first behavior, human-approved rule model, and prototype limitations. Use a real, reproducible receipt in the demo; label illustrative interface elements clearly.
 
 Measure qualified interest and requests for a permitted pilot, not page views alone. Do not take payment or promise delivery before the commercial and employment position is resolved. The initial activation hypothesis is that 40% of measured installs produce a first receipt within 24 hours; measure it only where collection is permitted and do not add telemetry by default.
 

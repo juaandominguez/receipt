@@ -13,8 +13,6 @@ concurrency:
 jobs:
   dependency-review:
     name: Review dependency changes
-    # GitHub Dependency Review is unavailable for private personal repositories.
-    # Keep this workflow ready for public launch or an eligible organization plan.
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
