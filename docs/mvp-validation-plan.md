@@ -9,9 +9,12 @@ five written pricing commitments. Source publication does not meet that gate by 
 - Two independent human reviews covered 200 `diff-regex` cases from one repository. The measured
   false-positive rate was 0.50%, but the sample contained only one positive case.
 - A separate structural sample from that same repository had 248 classifiable cases, 12 positives,
-  236 negatives, zero observed false positives, and 12 abstentions. This is too little positive
-  evidence and too narrow a repository sample for broad accuracy claims.
-- The landing page now includes a reproducible 40-second walkthrough and transcript. It has no
+  236 negatives, zero observed false positives, and 12 abstentions.
+- Additional independently labeled structural samples cover Playwright (63 cases: 4 positives,
+  59 negatives) and Angular (29 cases: 5 positives, 24 negatives). Both had zero observed false
+  positives, false negatives, and abstentions. These purposive samples add repository coverage but
+  have too few positives for broad recall claims; report results separately.
+- The landing page includes a reproducible 40-second walkthrough and transcript. It has no
   analytics; structured visitor-understanding sessions have not been run.
 
 ## Cross-repository checks
@@ -19,19 +22,18 @@ five written pricing commitments. Source publication does not meet that gate by 
 Target three to five independently licensed and reviewed repositories, including the current
 Next.js sample. For each additional source, record its canonical URL, pinned commit, license and
 policy review, instruction file, applicable rule, case-assembly method, and retention location. A
-private Playwright candidate has 63 cases and 83 hash-verified source snapshots; a private Angular
-candidate has 29 cases and 47 hash-verified source snapshots. Separate blinded packets are ready for
-both. Their `setupSeconds` are 41.059 and 14.196, respectively. Neither set is labeled, so neither
-counts as accuracy evidence. Both are purposive samples and must be reported separately from Next.js.
+private Playwright sample has 63 cases and 83 hash-verified source snapshots; a private Angular
+sample has 29 cases and 47 hash-verified source snapshots. Two independent reviewers labeled each
+sample and agreed on every case, so neither needed adjudication. Their `setupSeconds` are 41.059 and
+14.196, respectively. Both are purposive samples with few positives; report them separately from
+Next.js and do not infer broad accuracy from their zero observed errors.
 
 For labeled accuracy cases, use the existing independent-labeling protocol: two reviewers label
 without sharing answers; a distinct third human adjudicates disagreements. Keep source patches,
 review packets, and benchmark outputs outside the public repository unless their licenses and
 content have been separately cleared. `setupSeconds` should measure candidate assembly time.
 
-Report results separately by repository, rule type, classifiable count, positives, negatives,
-abstentions, FPR, FNR, precision, and recall. Do not combine abstentions with passes or market the
-current one-repository result as broad validation.
+Report results separately by repository, rule type, classifiable count, positives, negatives, abstentions, FPR, FNR, precision, and recall. Do not combine abstentions with passes or market the current sample results as broad validation.
 
 For unfamiliar-operator setup observations, use the [operator setup test kit](operator-setup-test-kit.md).
 The recorded fresh-checkout timings below were performed by a familiar operator and are not user
