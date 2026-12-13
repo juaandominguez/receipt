@@ -10,17 +10,10 @@ For source users, continue with the checkout below. The user-scoped curl and Pow
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build
-node packages/cli/dist/cli.js init
-node packages/cli/dist/cli.js discover
-node packages/cli/dist/cli.js extract
-# Review rules.candidates.yaml, then manually add at least one confirmed rule
-# with an explicit deterministic check to rules.lock.yaml.
-node packages/cli/dist/cli.js validate
-node packages/cli/dist/cli.js check
+pnpm demo
 ```
 
-The `extract` command writes suggestions only and refuses to overwrite a draft unless you pass `--force`. Receipt enforces only entries in `rules.lock.yaml`; an empty lockfile cannot produce a verification receipt. `receipt.yaml` can set `instructionSources` to repository-relative globs to narrow discovery and `agentPatterns` to map literal metadata patterns to agent names. Start in warn mode; check output is saved atomically to `receipt.json` and `receipt.sarif` in the repository root. `fail` mode returns a nonzero status for error-severity failures or checks that cannot verify.
+This builds Receipt and runs a temporary example that shows a rule violation and its JSON/SARIF receipt without changing your repository. To check your own repository, follow the [operator guide](docs/operator-guide.md), which points the CLI from the source checkout at a separate target repository. The `extract` command writes suggestions only; a person must review each candidate and add an explicit check to `rules.lock.yaml` before Receipt enforces it.
 
 To build Receipt and see an end-to-end violation and receipt without changing your repository, run:
 

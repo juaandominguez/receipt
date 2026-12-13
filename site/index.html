@@ -159,9 +159,9 @@
           <p class="eyebrow">Try it in a repository</p>
           <h2>Start locally.<br /><em>Stay in control.</em></h2>
           <p>
-            Install into your user profile, then initialize the repository you want to check. Review
-            every extracted suggestion before approving rules; Receipt never enforces candidates on
-            its own.
+            Run a temporary end-to-end demo from source, or build the CLI and point it at a separate
+            repository. Review every extracted suggestion before approving rules; Receipt never
+            enforces candidates on its own.
           </p>
           <p class="hero-note">
             Try the source checkout demo today. The user-scoped installers will be ready after the
@@ -184,13 +184,14 @@ cd receipt
 pnpm install --frozen-lockfile
 pnpm demo
 
-<span class="terminal-comment"># Try Receipt in your own repository</span>
-node packages/cli/dist/cli.js init
-node packages/cli/dist/cli.js discover
-node packages/cli/dist/cli.js extract
+<span class="terminal-comment"># In a second terminal, from your target repository</span>
+cd /path/to/your-repository
+node /path/to/receipt-source/packages/cli/dist/cli.js init
+node /path/to/receipt-source/packages/cli/dist/cli.js discover
+node /path/to/receipt-source/packages/cli/dist/cli.js extract
 <span class="terminal-comment"># Review candidates and approve rules before checking</span>
-node packages/cli/dist/cli.js validate
-node packages/cli/dist/cli.js check</code></pre>
+node /path/to/receipt-source/packages/cli/dist/cli.js validate
+node /path/to/receipt-source/packages/cli/dist/cli.js check</code></pre>
         </div>
       </section>
 

@@ -12,7 +12,7 @@ Receipt's local verification commands do not need network access. Only the expli
 
 ## Install and build
 
-The CLI is currently an unpublished workspace package. For private testing, build Receipt from its source checkout, then point the target repository at that checkout:
+The CLI is currently an unpublished workspace package. For source-based use, build Receipt from its checkout, then point it at the separate target repository:
 
 ```sh
 git clone <receipt-repository-url> /path/to/receipt-source
