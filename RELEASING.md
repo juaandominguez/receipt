@@ -1,20 +1,20 @@
 # Release Operations
 
-Receipt has no public release authorization yet. This checklist describes the required operational path after validation and the employment/IP, license, and name gates are cleared.
+The source repository and landing page are public, but no stable version has been released. This checklist describes the operational path for a signed, attested release after release-specific validation and naming checks are complete. See [first stable release setup](docs/release-setup.md) for owner setup steps and the current gate status.
 
 ## Before a release
 
 1. Review the release scope and acceptance criteria in `TASKS.md`.
 2. Run `pnpm install --frozen-lockfile`, `pnpm security:audit`, and `pnpm check` on Node.js 22 and 24.
-3. Review [CHANGELOG.md](CHANGELOG.md), generated schema artifacts, dependency updates, and benchmark results. Dependency changes must pass GitHub Dependency Review at the configured high severity threshold wherever that feature is available. While the repository is private under a personal account, review the active `pnpm security:audit` result in CI; Dependency Review skips private pull requests here.
+3. Review [CHANGELOG.md](CHANGELOG.md), generated schema artifacts, dependency updates, and benchmark results. Dependency changes must pass GitHub Dependency Review at the configured high severity threshold wherever that feature is available. The repository is public, so GitHub Dependency Review runs on pull requests; the full-workspace `pnpm security:audit` also remains active in CI.
 4. Confirm no secrets, customer data, private repository paths, or unsupported claims enter the release.
-5. Create and locally verify a signed, annotated `vMAJOR.MINOR.PATCH` Git tag whose version matches `package.json`.
+5. Create and locally verify a signed, annotated `vMAJOR.MINOR.PATCH` Git tag whose version matches `package.json`. The active `Protect signed version tags` ruleset restricts `v*` tag creation, update, and deletion to the repository owner.
 6. After that tag is pushed, the release workflow repeats the quality gate on Node.js 22 and 24, creates a source archive and CycloneDX SBOM, verifies SHA-256 checksums, and generates a GitHub artifact attestation. It then attaches only those verified assets and the checksum manifest to a **draft GitHub Release**.
 7. Review the draft release and seven-day Actions artifact, verify the checksums and provenance, and publish the draft only after the owner confirms the applicable launch gate remains clear.
 
-The release workflow never publishes a release or package automatically. It creates a draft GitHub Release after the assets are attested, ready for owner review and later manual publication. Before use, configure repository variables `RECEIPT_RELEASE_PUBLIC_KEY` and `RECEIPT_RELEASE_SIGNING_FINGERPRINT` for the GPG release-signing key, and protect the `v*` tag pattern so only the release owner can create or update release tags. The workflow verifies the tag signature against that exact public-key fingerprint before installing dependencies in the attestation-enabled job. The current workflow rejects every non-public repository before attestation. GitHub Enterprise Cloud may support private-repository artifact attestations, but this workflow does not detect or enable that capability; private release support must be implemented and verified separately. Until the repository and launch gates are cleared, do not push a release tag.
+The release workflow never publishes a release or package automatically. It creates a draft GitHub Release after the assets are attested, ready for owner review and later manual publication. Before use, configure repository variables `RECEIPT_RELEASE_PUBLIC_KEY` and `RECEIPT_RELEASE_SIGNING_FINGERPRINT` for the GPG release-signing key. The private key remains on the release owner's trusted device. The workflow verifies the tag signature against that exact public-key fingerprint before installing dependencies in the attestation-enabled job. The repository is public, which satisfies the workflow's public-repository attestation condition. Do not push a release tag until release validation and operational review are complete.
 
-Consumers can verify downloaded assets with `sha256sum -c receipt-vVERSION.SHA256SUMS` and verify the source archive with `gh attestation verify receipt-vVERSION.tar.gz -R OWNER/REPOSITORY`. The workflow is tag-triggered and has not been exercised on a hosted runner in this private workspace.
+Consumers can verify downloaded assets with `sha256sum -c receipt-vVERSION.SHA256SUMS` and verify the source archive with `gh attestation verify receipt-vVERSION.tar.gz -R OWNER/REPOSITORY`. The workflow is tag-triggered and has not yet been exercised on a hosted release runner.
 
 ## Local release rehearsal
 

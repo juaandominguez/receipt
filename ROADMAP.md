@@ -6,13 +6,13 @@ Receipt will earn launch scope through evidence. A working prototype is not evid
 
 Build and use the CLI on repositories the operator owns or is authorized to inspect. Label findings and measure false positives, false negatives, ambiguity, setup time, and runtime. Interview engineering leads and developers outside the operator's employer about recent incidents and current workarounds only when the applicable employment and outside-activity requirements permit it. Use the [private validation guide](docs/validation-guide.md) and proceed only if the plan's validation thresholds are met.
 
-## Stage B — Employment, IP, license, and name gate
+## Stage B — Commercial, license, and name review
 
-Before outside commercial activity or public launch, review applicable employment, outside-activity, invention-assignment, IP, local legal, license, and name/domain/trademark constraints. Obtain written clearance where required. Until this gate is resolved, keep work private and non-commercial. This project does not assume which rules apply.
+The source repository and landing page were made public as an experimental prototype on 2026-12-13 with the project owner's authorization. The owner reports Receipt is unrelated to their employment and was created on personal equipment. Before paid activity, customer agreements, or broader product claims, review applicable work agreements, license obligations, and name/domain/trademark constraints. This project does not assume which rules apply.
 
-## Stage C — Open-source MVP
+## Stage C — Open-source MVP hardening
 
-After Stage B, publish the CLI/engine with a useful local workflow, human-reviewed lockfile, deterministic checks, JSON/SARIF receipts, reproducible benchmark, examples, CI, security reporting, and release operations. Add a least-privilege GitHub Action with safe fork handling. Measure first useful receipt and repeat CI use, not stars.
+The source repository and landing page are public; no stable package release has been published. Complete the end-user release path, reproduce the full workflow in a user-facing demo, broaden validation, and establish issue and security-report handling. Keep the CLI and Action useful without accounts, use human-reviewed lockfiles, deterministic checks, JSON/SARIF receipts, and least-privilege workflows. Measure first useful receipt and repeat CI use, not stars.
 
 The public v0.2 gate in the source plan is at least three external teams running CI and five written pricing commitments. Revisit the target with validation evidence before acting on it.
 
@@ -26,4 +26,4 @@ Only add billing, SSO, audit export, centralized policy, and self-hosted commerc
 
 ## Out of scope until a gate is met
 
-No public launch, customer outreach on behalf of the business, revenue collection, cloud dashboard, GitHub App, telemetry, or hosted storage is authorized by this private prototype task.
+No sales outreach, revenue collection, cloud dashboard, GitHub App, telemetry, or hosted storage is authorized. The public source repository and landing page do not imply a stable product release or permission to collect customer data.

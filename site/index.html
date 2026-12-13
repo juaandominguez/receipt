@@ -46,7 +46,7 @@
               >See how to start <span aria-hidden="true">→</span></a
             ><a class="text-link" href="#how">How it works <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-note">Open source is planned. Receipt is currently a private prototype.</p>
+          <p class="hero-note">Open-source prototype · No stable release yet.</p>
         </div>
         <div class="receipt-card" aria-label="Illustrative example of a Receipt report">
           <div class="card-top">
@@ -87,6 +87,76 @@
           <p class="illustration-note">Illustrative interface. Not a measured accuracy claim.</p>
         </div>
         <span class="hero-index" aria-hidden="true">01 / VERIFY WITH INTENT</span>
+      </section>
+
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <div class="demo-heading">
+          <p class="eyebrow">A 40-second end-to-end walkthrough</p>
+          <h2 id="demo-title">See one check leave <em>evidence.</em></h2>
+          <p>
+            Follow Receipt from instruction discovery to a local check. The walkthrough also shows
+            the human approval boundary before it runs approved rules.
+          </p>
+        </div>
+        <figure class="demo-player">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/receipt-demo-poster.jpg"
+            aria-label="A visual walkthrough of the pnpm demo workflow from instruction discovery through checking"
+          >
+            <source src="assets/receipt-demo.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+            <a href="assets/receipt-demo.mp4">Download the Receipt demo video</a>.
+          </video>
+          <figcaption>
+            Visual walkthrough of real <code>pnpm demo</code> output. The video is silent; the
+            transcript below covers the on-screen steps.
+          </figcaption>
+        </figure>
+        <div class="demo-notes">
+          <div>
+            <h3>What it shows</h3>
+            <p>
+              Receipt initializes a temporary repo, finds <code>AGENTS.md</code>, drafts two
+              candidates, validates a rules file, then detects a deliberately added TODO and a
+              source change without a test. It writes <code>receipt.json</code> and
+              <code>receipt.sarif</code> locally.
+            </p>
+          </div>
+          <div>
+            <h3>What comes before a real check</h3>
+            <p>
+              The demo uses a pre-reviewed example lockfile so it can run without interaction. In a
+              real repository, a maintainer reviews each candidate and edits
+              <code>rules.lock.yaml</code> by hand. This walkthrough makes no accuracy claim.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/juaandominguez/receipt/blob/main/docs/operator-guide.md"
+            >
+              Read the operator guide <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <details class="demo-transcript">
+          <summary>Read the transcript</summary>
+          <ol>
+            <li>
+              Run <code>pnpm demo</code>; Receipt initializes a disposable example repository.
+            </li>
+            <li>Receipt discovers <code>AGENTS.md</code> and drafts two pending candidates.</li>
+            <li>
+              The non-interactive demo applies its pre-reviewed example rules file and validates it.
+              A real team reviews candidates manually.
+            </li>
+            <li>
+              Receipt checks a deliberate change, reports two failures, and writes JSON and SARIF
+              receipts locally.
+            </li>
+          </ol>
+        </details>
       </section>
 
       <section class="statement" id="how">
@@ -159,13 +229,13 @@
           <p class="eyebrow">Try it in a repository</p>
           <h2>Start locally.<br /><em>Stay in control.</em></h2>
           <p>
-            Install into your user profile, then initialize the repository you want to check. Review
-            every extracted suggestion before approving rules; Receipt never enforces candidates on
-            its own.
+            Run a temporary end-to-end demo from source, or build the CLI and point it at a separate
+            repository. Review every extracted suggestion before approving rules; Receipt never
+            enforces candidates on its own.
           </p>
           <p class="hero-note">
-            The public install commands become available after the first approved release. Receipt
-            is currently a private prototype.
+            Try the source checkout demo today. The user-scoped installers will be ready after the
+            first stable release.
           </p>
           <a
             class="text-link"
@@ -178,19 +248,20 @@
           <div class="terminal-bar">
             <span></span><span></span><span></span><small>terminal</small>
           </div>
-          <pre><code><span class="terminal-comment"># macOS / Linux — after a public release</span>
-curl -fsSL https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.sh | bash
+          <pre><code><span class="terminal-comment"># Requirements: Node.js 22.13+ and pnpm 11.25.0</span>
+git clone https://github.com/juaandominguez/receipt.git
+cd receipt
+pnpm install --frozen-lockfile
+pnpm demo
 
-<span class="terminal-comment"># Windows PowerShell — after a public release</span>
-irm https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.ps1 | iex
-
-<span class="terminal-comment"># In the repository you want to review</span>
-receipt init
-receipt discover
-receipt extract
-<span class="terminal-comment"># Review candidates, approve rules, then check</span>
-receipt validate
-receipt check</code></pre>
+<span class="terminal-comment"># In a second terminal, from your target repository</span>
+cd /path/to/your-repository
+node /path/to/receipt-source/packages/cli/dist/cli.js init
+node /path/to/receipt-source/packages/cli/dist/cli.js discover
+node /path/to/receipt-source/packages/cli/dist/cli.js extract
+<span class="terminal-comment"># Review candidates and approve rules before checking</span>
+node /path/to/receipt-source/packages/cli/dist/cli.js validate
+node /path/to/receipt-source/packages/cli/dist/cli.js check</code></pre>
         </div>
       </section>
 
@@ -238,7 +309,7 @@ receipt check</code></pre>
           >Read the operator guide <span aria-hidden="true">→</span></a
         >
         <p class="closing-note">
-          Private prototype · Accuracy and customer validation are still in progress.
+          Open-source prototype · Cross-repository and customer validation are still in progress.
         </p>
       </section>
     </main>
