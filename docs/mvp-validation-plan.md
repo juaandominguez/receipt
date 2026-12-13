@@ -18,7 +18,10 @@ five written pricing commitments. Source publication does not meet that gate by 
 
 Target three to five independently licensed and reviewed repositories, including the current
 Next.js sample. For each additional source, record its canonical URL, pinned commit, license and
-policy review, instruction file, applicable rule, case-assembly method, and retention location.
+policy review, instruction file, applicable rule, case-assembly method, and retention location. A
+private Playwright candidate now has 63 cases and 83 hash-verified source snapshots, with separate
+blinded packets prepared. Its `setupSeconds` is 41.059; the candidate is not yet labeled and does
+not count as accuracy evidence. This purposive sample must be reported separately from Next.js.
 
 For labeled accuracy cases, use the existing independent-labeling protocol: two reviewers label
 without sharing answers; a distinct third human adjudicates disagreements. Keep source patches,
