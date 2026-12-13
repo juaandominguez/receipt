@@ -13,17 +13,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-This builds Receipt and runs a temporary example that shows a rule violation and its JSON/SARIF receipt without changing your repository. To check your own repository, follow the [operator guide](docs/operator-guide.md), which points the CLI from the source checkout at a separate target repository. The `extract` command writes suggestions only; a person must review each candidate and add an explicit check to `rules.lock.yaml` before Receipt enforces it.
-
-To build Receipt and see an end-to-end violation and receipt without changing your repository, run:
-
-```sh
-pnpm demo
-```
-
-This creates a temporary example repository, runs the checker, and leaves the JSON and SARIF
-receipts there for inspection. It does not modify the current repository. To try Receipt on your
-own repository instead, use the commands above after reviewing and approving its candidate rules.
+This builds Receipt and runs a temporary example that checks a deliberate change against two pre-approved example rules, then writes JSON and SARIF receipts without changing your repository. It demonstrates the check step only. For the full workflow and a short [product demo](docs/demo.md), see the [operator guide](docs/operator-guide.md): discover instructions, review extracted candidates, add confirmed rules to `rules.lock.yaml`, then validate and check. Extraction never approves rules on its own.
 
 ## Commands
 
