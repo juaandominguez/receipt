@@ -70,7 +70,7 @@ manually publishing any release.
 ## Current outstanding gates
 
 - Configure and verify the two public-key variables.
-- Complete multi-repository validation and unfamiliar-operator setup observations.
+- Expand validation with more positive and failure-mode cases; unfamiliar-operator setup observations remain pending. Three structural repositories have completed independent review, but only the Next.js sample meets the 200-case minimum and positive counts remain small.
 - Run the structured visitor test and obtain the external CI and written pricing evidence listed in
   `docs/mvp-validation-plan.md`.
 - Finish the Receipt name and domain review.
