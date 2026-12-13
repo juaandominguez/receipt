@@ -38,6 +38,9 @@ current one-repository result as broad validation.
 Run a short, moderated, no-analytics session with five prospective users. Ask each participant to
 read the public page silently, then ask these questions before explaining the product:
 
+Use the [landing-page test kit](landing-page-test-kit.md) for recruitment constraints, consent
+language, a consistent moderator script, and a private note template.
+
 1. What problem does Receipt address?
 2. Does it run locally, send source code away, or both? What on the page led you to that answer?
 3. Who decides whether an extracted instruction becomes an enforced rule?
