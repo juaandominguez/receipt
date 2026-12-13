@@ -1,6 +1,6 @@
 # Operator guide
 
-This guide is for repository maintainers running Receipt in a real codebase. Receipt is a private prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
+This guide is for repository maintainers running Receipt in a real codebase. Receipt is an early public prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
 
 ## Requirements
 

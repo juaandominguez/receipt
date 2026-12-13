@@ -1,8 +1,8 @@
 # Changelog
 
-This file records changes intended for future Receipt releases. Entries under **Unreleased** describe the private prototype; they are not a public release announcement.
+This file records changes intended for future Receipt releases. Entries under **Unreleased** describe work not yet included in a stable release.
 
-## Unreleased — private prototype
+## Unreleased — public prototype
 
 ### Added
 
@@ -11,7 +11,7 @@ This file records changes intended for future Receipt releases. Entries under **
 - A composite GitHub Action with warn/fail gates, optional counts-only pull request comments, and opt-in short-lived report artifacts.
 - Bounded JavaScript/TypeScript structural checks for exact forbidden imports and call expressions.
 - Reproducible research exports, synthetic benchmark smoke cases, a benchmark runner, and blinded reviewer packet tooling.
-- Node.js 22/24 CI, full-workspace dependency auditing, dependency-review workflow configuration, and a signed-artifact release workflow scaffold. GitHub does not currently register dependency review for this private repository, so hosted dependency-review checks remain unverified.
+- Node.js 22/24 CI, full-workspace dependency auditing, public pull-request dependency review, and a signed-artifact release workflow scaffold.
 - Aggregate test coverage floors for statements, branches, functions, and lines.
 - Operator, contributor, security, architecture, validation, and release documentation.
 

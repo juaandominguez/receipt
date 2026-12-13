@@ -1,12 +1,12 @@
 # Receipt
 
-Receipt checks whether local code changes follow engineering rules that a human has explicitly approved. Its verification commands work locally without network access; the research scanner uses the network only when explicitly invoked with `scan --fetch` or `scan-history`. This workspace is a private prototype. Apache-2.0 is selected and its license text is included, but public release remains gated on license/name review, employment/IP clearance, customer validation, and owner authorization.
+Receipt checks whether local code changes follow engineering rules that a human has explicitly approved. Its verification commands work locally without network access; the research scanner uses the network only when explicitly invoked with `scan --fetch` or `scan-history`. Receipt is an early open-source prototype. The source repository and [landing page](https://juaandominguez.github.io/receipt/) are public under Apache-2.0; there is no stable release or support SLA yet.
 
 ## Quick start
 
 Requires Node.js 22.13 or newer, pnpm 11.25.0, and Git.
 
-For end-user install commands, see [Install Receipt](docs/installation.md). The curl and PowerShell installers become usable after a public version is published; this repository is private and public release remains gated. For private development, continue with the source checkout below.
+For source users, continue with the checkout below. The user-scoped curl and PowerShell installers become available after the first stable release; see [Install Receipt](docs/installation.md).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -45,17 +45,17 @@ Run `node packages/cli/dist/cli.js <command> --help` for options. Check types ar
 
 For contributors, `pnpm check` runs formatting, ESLint, Action metadata/shell checks and an offline Action smoke run, build, TypeScript checks, generated-schema drift checking, and tests. CI runs this gate on Node.js 22 and 24 on Linux and macOS. When changing a shared contract, run `pnpm schema:generate`, commit the resulting files under `schemas/`, then run `pnpm check`.
 
-The optional GitHub Action checks pull request changes against the event base SHA, returns JSON/SARIF receipt paths, supports warn/fail gates, and can update one counts-only comment or upload short-lived reports when explicitly enabled. See [the Action setup and permission guide](docs/github-action.md). A full immutable Action revision and public repository are required before downstream use; publication remains gated.
+The optional GitHub Action checks pull request changes against the event base SHA, returns JSON/SARIF receipt paths, supports warn/fail gates, and can update one counts-only comment or upload short-lived reports when explicitly enabled. See [the Action setup and permission guide](docs/github-action.md). The Action is not yet a stable, versioned dependency; downstream users should pin a reviewed full commit SHA.
 
-The benchmark harness produces reproducible, hashed reports; included smoke cases are synthetic only. A first, double-reviewed 200-case `diff-regex` benchmark met the plan's numeric false-positive-rate threshold, but it contains only one positive case and does not validate structural checks or support broad accuracy claims. See [the benchmark protocol](docs/benchmark.md) for results, limits, and provenance requirements.
+The benchmark harness produces reproducible, hashed reports; included smoke cases are synthetic only. A double-reviewed 200-case `diff-regex` sample and an independently labeled 260-case structural sample each met the plan's numeric false-positive-rate threshold. The structural sample has only 12 positive cases and comes from one repository, so these results do not support broad accuracy claims. See [the benchmark protocol](docs/benchmark.md) for results, limits, and provenance requirements.
 
 The optional [performance harness](docs/performance.md) measures full CLI latency on a generated 500-file change set against the product plan's runtime targets. Its synthetic results do not establish accuracy or customer performance.
 
 ## Project operations
 
-See the [operator guide](docs/operator-guide.md) for installation, repository setup, safe Action rollout, scanning, and troubleshooting. The [changelog](CHANGELOG.md) records unreleased private-prototype work. The [landing page](site/index.html) is a private prototype overview.
+See the [operator guide](docs/operator-guide.md) for installation, repository setup, safe Action rollout, scanning, and troubleshooting. The [changelog](CHANGELOG.md) records unreleased project work. The [landing page](https://juaandominguez.github.io/receipt/) explains the current prototype.
 
-This workspace is a private prototype. Public distribution remains gated on validation, applicable employment/IP clearance, license and name review, and owner authorization. See the [roadmap](ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [release operations](RELEASING.md) before proposing changes or preparing a release. GitHub issue and pull request templates are in `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
+The source is public for evaluation, but it is not a production-ready merge gate and no stable release has been published. Keep warn mode until wider validation supports stronger claims. See the [roadmap](ROADMAP.md), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [release operations](RELEASING.md) before proposing changes or preparing a release. GitHub issue and pull request templates are in `.github/ISSUE_TEMPLATE/` and `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ## Rule example
 
@@ -76,4 +76,4 @@ Rules must be reviewed and committed by the repository owner. A missing or unrea
 
 ## Privacy and limitations
 
-The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. The first labeled benchmark is narrow and does not establish reliability across repositories; keep warn mode until wider validation supports stronger gates. The repository has no external security-reporting channel until the owner completes release review.
+The verification CLI reads local files and Git metadata and writes local output. It does not run repository code, upload source, use telemetry, or call an LLM. Only explicitly opted-in scan commands make outbound HTTPS requests, limited to unauthenticated public GitHub API endpoints. `scan-history` may include public PR patch text in its local output. Agent attribution is `unknown` without a supplied GitHub event; the Action uses limited metadata hints and records their evidence. The benchmarks are narrow and do not establish reliability across repositories; keep warn mode until wider validation supports stronger gates. Use GitHub's private vulnerability reporting form linked from [SECURITY.md](SECURITY.md) for sensitive reports.
