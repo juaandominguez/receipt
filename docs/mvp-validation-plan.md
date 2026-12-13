@@ -33,6 +33,10 @@ Report results separately by repository, rule type, classifiable count, positive
 abstentions, FPR, FNR, precision, and recall. Do not combine abstentions with passes or market the
 current one-repository result as broad validation.
 
+For unfamiliar-operator setup observations, use the [operator setup test kit](operator-setup-test-kit.md).
+The recorded fresh-checkout timings below were performed by a familiar operator and are not user
+onboarding evidence.
+
 ## Landing-page comprehension session
 
 Run a short, moderated, no-analytics session with five prospective users. Ask each participant to
