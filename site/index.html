@@ -46,7 +46,7 @@
               >See how to start <span aria-hidden="true">→</span></a
             ><a class="text-link" href="#how">How it works <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-note">Open source is planned. Receipt is currently a private prototype.</p>
+          <p class="hero-note">Open-source prototype · No stable release yet.</p>
         </div>
         <div class="receipt-card" aria-label="Illustrative example of a Receipt report">
           <div class="card-top">
@@ -159,13 +159,13 @@
           <p class="eyebrow">Try it in a repository</p>
           <h2>Start locally.<br /><em>Stay in control.</em></h2>
           <p>
-            Install into your user profile, then initialize the repository you want to check. Review
-            every extracted suggestion before approving rules; Receipt never enforces candidates on
-            its own.
+            Run a temporary end-to-end demo from source, or build the CLI and point it at a separate
+            repository. Review every extracted suggestion before approving rules; Receipt never
+            enforces candidates on its own.
           </p>
           <p class="hero-note">
-            The public install commands become available after the first approved release. Receipt
-            is currently a private prototype.
+            Try the source checkout demo today. The user-scoped installers will be ready after the
+            first stable release.
           </p>
           <a
             class="text-link"
@@ -178,19 +178,20 @@
           <div class="terminal-bar">
             <span></span><span></span><span></span><small>terminal</small>
           </div>
-          <pre><code><span class="terminal-comment"># macOS / Linux — after a public release</span>
-curl -fsSL https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.sh | bash
+          <pre><code><span class="terminal-comment"># Requirements: Node.js 22.13+ and pnpm 11.25.0</span>
+git clone https://github.com/juaandominguez/receipt.git
+cd receipt
+pnpm install --frozen-lockfile
+pnpm demo
 
-<span class="terminal-comment"># Windows PowerShell — after a public release</span>
-irm https://raw.githubusercontent.com/juaandominguez/receipt/main/scripts/install.ps1 | iex
-
-<span class="terminal-comment"># In the repository you want to review</span>
-receipt init
-receipt discover
-receipt extract
-<span class="terminal-comment"># Review candidates, approve rules, then check</span>
-receipt validate
-receipt check</code></pre>
+<span class="terminal-comment"># In a second terminal, from your target repository</span>
+cd /path/to/your-repository
+node /path/to/receipt-source/packages/cli/dist/cli.js init
+node /path/to/receipt-source/packages/cli/dist/cli.js discover
+node /path/to/receipt-source/packages/cli/dist/cli.js extract
+<span class="terminal-comment"># Review candidates and approve rules before checking</span>
+node /path/to/receipt-source/packages/cli/dist/cli.js validate
+node /path/to/receipt-source/packages/cli/dist/cli.js check</code></pre>
         </div>
       </section>
 
@@ -238,7 +239,7 @@ receipt check</code></pre>
           >Read the operator guide <span aria-hidden="true">→</span></a
         >
         <p class="closing-note">
-          Private prototype · Accuracy and customer validation are still in progress.
+          Open-source prototype · Cross-repository and customer validation are still in progress.
         </p>
       </section>
     </main>

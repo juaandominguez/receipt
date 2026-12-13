@@ -50,7 +50,7 @@ Ask about a specific recent event before discussing a product idea:
 13. What would make a test of an existing workflow worthwhile? Is there a concrete next step the participant is willing and permitted to take?
 14. May I follow up about this workflow? If so, what contact method and timing are appropriate?
 
-Do not lead with the Receipt name, feature list, or price card. If the participant has described a recurring problem and asks about a solution, show the prototype only if doing so is permitted, clearly label it as a private prototype, and ask what does not fit their workflow. Treat compliments and hypothetical interest as weak evidence.
+Do not lead with the Receipt name, feature list, or price card. If the participant has described a recurring problem and asks about a solution, show the prototype only if the activity is permitted, clearly label it as an early public prototype, and ask what does not fit their workflow. Treat compliments and hypothetical interest as weak evidence.
 
 ### Note-taking
 
@@ -72,7 +72,7 @@ The source plan's initial validation thresholds are at least 8 of 15 interviewee
 
 ## Landing page and prototype test
 
-The landing page is currently a private prototype overview. Test it with external visitors only after confirming the applicable employment, outside-activity, and launch requirements permit that activity. Explain the problem, local-first behavior, human-approved rules, and prototype limitations. Show a reproducible receipt and label illustrative interface elements clearly.
+The landing page is public, but structured external testing remains pending. Test it with visitors only through permitted activity. Explain the problem, local-first behavior, human-approved rules, and prototype limitations. Show a reproducible receipt and label illustrative interface elements clearly.
 
 Measure qualified interest and requests for a permitted pilot, not page views alone. Do not take payment or promise delivery before the commercial and employment position is resolved. The source plan's initial activation hypothesis is that 40% of measured installs produce a first receipt within 24 hours; measure it only where permitted, and do not add telemetry by default.
 

@@ -1,6 +1,6 @@
 # Operator guide
 
-This guide is for repository maintainers running Receipt in a real codebase. Receipt is a private prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
+This guide is for repository maintainers running Receipt in a real codebase. Receipt is an early public prototype: start in **warn** mode, review each rule, and treat output as advisory until your own labeled validation supports stronger claims. See [the limitations](limitations.md), [benchmark protocol](benchmark.md), and [release guide](../RELEASING.md).
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Receipt's local verification commands do not need network access. Only the expli
 
 ## Install and build
 
-The CLI is currently an unpublished workspace package. For private testing, build Receipt from its source checkout, then point the target repository at that checkout:
+The CLI is currently an unpublished workspace package. For source-based use, build Receipt from its checkout, then point it at the separate target repository:
 
 ```sh
 git clone <receipt-repository-url> /path/to/receipt-source
